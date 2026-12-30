@@ -62,7 +62,7 @@ Assessed on 2026-12-30 against commit `2e80dca`. Findings marked **verified** we
 |-------|--------|
 | 1-4 | Built and tested locally |
 | 5 | Built; tested with stand-ins and a local server, **not against the live API** |
-| 6 | Built; CI **has not run on GitHub**, and nothing is deployed |
+| 6 | Built; CI passed on GitHub on 30 December 2026; nothing is deployed |
 
 ## Deliberately out of scope
 

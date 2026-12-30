@@ -1,112 +1,193 @@
-# COVID-19 Impact on Newly Diagnosed Liver Cancer
+# COVID-19 and newly diagnosed liver cancer
 
-Interactive Streamlit dashboard analyzing how the first 12 months of the COVID-19 pandemic affected newly diagnosed primary liver cancer cases referred to the Newcastle-upon-Tyne NHS Foundation Trust HPB multidisciplinary team.
+A clinical outcomes and service-impact analytics project. It asks how referrals, presentation, disease extent, treatment and survival for primary liver cancer differed between the year before the pandemic and its first year, at one UK regional centre (Newcastle-upon-Tyne Hospitals HPB multidisciplinary team, MDT).
 
-## Study windows
+It takes a published dataset from question to cohort definition, data checks, analysis and stakeholder reporting. It is descriptive: it does not show that the pandemic caused any change, and it is not for clinical decisions.
 
-- **Pre-pandemic:** March 2019-February 2020
-- **Pandemic:** March 2020-February 2021
+## What the data shows
 
-## Repository structure
+| Finding | Before → during | Difference (95% CI) | Metric |
+|---------|-----------------|---------------------|--------|
+| Hepatocellular carcinoma (HCC) referrals | 190 → 120 | rate ratio 0.63 (0.50 to 0.80) | M01 |
+| HCC presenting with symptoms | 24% → 40% | +15.8 points (5.2 to 26.3) | M02 |
+| HCC mean tumour size | 48.3 → 60.0 mm | +11.7 mm (1.4 to 22.0) | M07 |
+| HCC median tumour size | 37 → 44 mm | +7 mm (-4 to 18) | M06 |
+| Intrahepatic cholangiocarcinoma (ICC) at stage IV | 56% → 83% | +26.8 points (11.5 to 40.2) | M08 |
+| HCC alive at 9 months | 63% → 60% | -2.6 points (-13.7 to 8.3) | M17 |
+| ICC alive at 9 months | 55% → 34% | -20.9 points (-35.8 to -4.3) | M17 |
 
-```text
-Pandemic-impact-on-newly-diagnosed-liver-cancer/
-├── app.py                    # Streamlit dashboard
-├── prepare_data.py           # Data cleaning and derived fields
-├── generate_static_dashboard.py
-├── requirements.txt
-├── covid-liver.csv           # Source dataset
-├── covid_liver_clean.csv     # Dashboard-ready dataset
-├── data_dictionary.csv
-├── liver_cancer_eda.ipynb
-├── analysis_summary.md
-├── static_dashboard.html     # Generated static dashboard
-└── .streamlit/config.toml    # Streamlit theme
+These are exploratory comparisons. After Holm correction for 30 tests, only the fall in referrals (all and HCC), the change in ICC TNM stage distribution and the shorter wait to treatment (all and HCC) stay below 0.05. Treat the rest as leads to check. Full text: [analysis_summary.md](analysis_summary.md).
+
+Of 170 values taken from the [published study](https://doi.org/10.1136/bmjgast-2021-000794), 161 are reproduced and 9 differ, 4 of them without a known reason ([details](docs/analysis_plan.md#comparison-with-the-published-study)).
+
+## How it fits together
+
+```mermaid
+flowchart LR
+    A[Source CSV] --> B[Quality checks] --> C[Derived fields] --> D[Metrics M01-M26] --> E[Suppression]
+    E --> F[Reports and BI CSVs]
+    E --> G[Narrative]
+    C --> H[Dashboard and static page]
+    C --> I[SQLite mart]
 ```
 
-## Run locally
+| Path | Contents |
+|------|----------|
+| `plc/` | Pipeline, checks, statistics, metrics, suppression, charts, narrative |
+| `app.py` | Streamlit dashboard |
+| `prepare_data.py`, `run_analysis.py`, `generate_static_dashboard.py` | Command-line builds |
+| `sql/` | Star schema and example queries |
+| `reports/` | Generated data-quality report, published-value comparison, BI CSVs |
+| `reference/published_values.csv` | Figures transcribed from the study |
+| `tests/` | Automated tests |
+| `docs/` | Requirements, methods, traceability, privacy, data model |
+
+## Quick start
+
+Needs Python 3.11 (the version tested).
 
 ```bash
 python -m venv .venv
 ```
 
-Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-macOS/Linux:
-
 ```bash
 source .venv/bin/activate
 ```
 
-Install dependencies:
+On Windows use `.venv\Scripts\activate` instead.
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-The cleaned dataset is already included, so the dashboard can be started immediately:
-
 ```bash
 streamlit run app.py
 ```
 
-## Rebuild the cleaned dataset
+## Commands
 
-If the raw CSV changes, regenerate the derived dataset and data dictionary:
+Install `requirements-dev.txt` first for tests and lint.
+
+| Task | Command |
+|------|---------|
+| Rebuild prepared data and data dictionary | `python prepare_data.py` |
+| Rebuild reports and lineage | `python run_analysis.py` |
+| Check committed reports are current | `python run_analysis.py --check` |
+| Rebuild the static HTML page (aggregates only) | `python generate_static_dashboard.py` |
+| Build the SQL mart and run the queries | `python -m plc.mart --run-queries` |
+| Make fabricated records | `python -m plc.synthetic` |
+| Write the narrative (no AI) | `python -m plc.narrative` |
+| Compare the data with the authors' spreadsheet (download it first) | `python -m plc.source path/to/published.xlsx` |
+| Run tests | `python -m pytest` |
+| Lint | `ruff check .` |
+| Run the notebook | `python -m pip install -r requirements-notebook.txt`, then open `liver_cancer_eda.ipynb` |
+
+## Cohort definitions
+
+| Item | Definition |
+|------|------------|
+| Population | New primary liver cancer referrals to the HPB MDT, one row each |
+| Index date | First MDT discussion |
+| Pre-pandemic | March 2019 to February 2020 |
+| Pandemic | March 2020 to February 2021 |
+| Survival censored | 29 November 2021 |
+| Cancer type | `Cancer` flag: Y = HCC, N = ICC |
+| Exclusions | None applied by this project |
+
+`Month` in the source counts from the start of the window, so 1 is March. Assumptions, denominators and requirements are in [docs/requirements.md](docs/requirements.md).
+
+## Data dictionary
+
+[data_dictionary.csv](data_dictionary.csv) lists all 46 columns of the prepared data: source or derived, type, expected values, origin and description. [docs/lineage.md](docs/lineage.md) traces source fields to metrics and dashboard tabs.
+
+## Example questions
+
+| Question | Where to look |
+|----------|---------------|
+| Did fewer people get referred, and in which cancer type? | Overview tab, M01 |
+| Were patients arriving through different routes? | Pandemic impact tab, M02-M05 |
+| Were tumours larger or later-stage? | Pandemic impact tab, M06-M10 |
+| Did first treatment or waiting time change? | Treatment and survival tab, M12-M14 |
+| Did survival differ once follow-up is accounted for? | Treatment and survival tab, M16-M22 |
+| Did surveillance adherence change? | Surveillance tab, M15 |
+| Which fields limit the conclusions? | Data quality and export tab |
+
+## How results are checked
+
+- Schema, range, duplicate and consistency checks before analysis, and source-to-derived reconciliation after ([reports/data_quality.md](reports/data_quality.md)).
+- Statistics compared with textbook values and independent implementations.
+- SQL results compared with Python results.
+- Headline results compared with the published study.
+- Requirements linked to tests ([docs/traceability.md](docs/traceability.md), which also lists the gaps).
+
+## Demonstration without study data
 
 ```bash
-python prepare_data.py
+python -m plc.synthetic
 ```
-
-You can also provide explicit paths:
 
 ```bash
-python prepare_data.py --input covid-liver.csv --output covid_liver_clean.csv --dictionary data_dictionary.csv
+PLC_DATA_PATH=build/synthetic.csv streamlit run app.py
 ```
 
-Then restart Streamlit so the cached dataset is refreshed.
+In PowerShell, set `$env:PLC_DATA_PATH="build/synthetic.csv"` first, then run Streamlit. The fabricated records say nothing about patients. No screenshots are included in the repository.
 
-## Generate the static dashboard
+## Optional AI-drafted narrative
+
+`python -m plc.narrative --llm` asks Claude (`claude-opus-5-6`) to word the results. The model is told which values went up or down, **not the values**. It writes sentences with placeholders, and code inserts every number, interval and metric ID. A draft that cites an unknown result, adds a number, contradicts the direction or uses listed causal terms is discarded in favour of a fixed template. Accepted text is labelled as AI-generated and still needs human review: these rules cannot prove the wording is right.
+
+It uses synthetic data unless you add `--allow-real-aggregates`, and the dashboard never calls a model. **The call has been tested only against a local stand-in server, never against the live API.**
 
 ```bash
-python generate_static_dashboard.py
+python -m pip install -r requirements-ai.txt
 ```
 
-This creates `static_dashboard.html` in the repository root.
+```bash
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+```
 
-## Dashboard features
+```bash
+python -m plc.narrative --llm
+```
 
-1. **Overview** - case volume, cancer type, presentation route, treatment mix, and cohort summary.
-2. **Pandemic impact** - cohort differences in volume, presentation, tumour size, outcome, and survival.
-3. **Clinical profile** - age, gender, etiology, cirrhosis, HCC BCLC stage, and ICC TNM stage.
-4. **Treatment and survival** - first-line treatment, performance status, treatment timing, and quality flags.
-5. **Surveillance** - programme status, effectiveness, detection mode, and time since last surveillance.
-6. **Data explorer** - filters, missingness, data-quality checks, and CSV export.
+API use is billed. This model requires 30-day data retention, so it is not available to organisations on zero data retention without Anthropic's authorisation. The code follows the official documentation for [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) and [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback) (a beta feature).
 
-## Data-quality and analysis notes
+## Privacy
 
-The application is intentionally descriptive. It does not impute clinical values or silently remove unusual records.
+The dashboard, exports and static page show aggregates, hide counts of 1-4 and withhold selections under 20 records. Row-level viewing is off unless `PLC_ALLOW_ROW_LEVEL=1`. The source rows have no direct identifiers but most are unique on a few attributes, and they are in this public repository. See [docs/privacy.md](docs/privacy.md).
 
-- Missing values remain missing and are shown in the data-quality view.
-- Negative or unusually long diagnosis-to-treatment intervals are **flagged for review**, not deleted.
-- `Cancer_Type` is derived from the available HCC and ICC staging fields. Records containing both HCC and ICC staging, or neither, are labelled `Review` rather than being forced into a cancer type.
-- `Treatment_Category` groups first-line treatment into curative intent, locoregional therapy, systemic medical therapy, supportive care, not recorded, and other/review.
-- Survival comparisons are descriptive. They should not be interpreted as causal effects of the pandemic because follow-up time, referral patterns, and case mix can differ between cohorts.
+## What has and has not been run
 
-## Streamlit Community Cloud
+| Item | Status |
+|------|--------|
+| Tests, lint, data and report builds | Run locally on macOS with Python 3.11 |
+| CI workflow | Written; **not yet run on GitHub** |
+| Dashboard | Run locally |
+| Public deployment | **Not done** |
+| Live Claude API call | **Not done** |
+| Power BI or Tableau | **Not used**; only CSV files are provided |
+| Repository CSV against the published spreadsheet | Matched on 30 December 2026: 450 records, 27 columns, no differing cells |
 
-Use these deployment settings:
+## Deploying
 
-- **Repository:** `Ritik7nehra/Pandemic-impact-on-newly-diagnosed-liver-cancer`
-- **Branch:** `main`
-- **Main file:** `app.py`
+To use [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app), choose this repository, the branch you want and `app.py`, with Python 3.11. A public app has no login, so decide first whether these aggregates should be public. Leave `PLC_ALLOW_ROW_LEVEL` unset.
 
-The required `requirements.txt` is in the repository root and the Streamlit theme is in `.streamlit/config.toml`.
+## Limitations
 
-## Important
+One centre, one baseline year, referred patients only, retrospective (pre-pandemic) against prospective (pandemic) data collection, no ethnicity, deprivation, comorbidity or cost data, and small ICC groups. See [bias and limitations](docs/analysis_plan.md#bias-and-limitations).
 
-The dataset contains research/clinical information. Follow the applicable data-governance, privacy, and institutional requirements when sharing or deploying the project. This dashboard is for analysis and education, not clinical decision-making.
+## Documentation
+
+- [Repository assessment and plan](docs/assessment_and_plan.md)
+- [Requirements, cohorts and use cases](docs/requirements.md)
+- [Process flow](docs/process_flow.md)
+- [Methods, bias and published-value comparison](docs/analysis_plan.md)
+- [Traceability](docs/traceability.md)
+- [Data lineage](docs/lineage.md)
+- [Data models](docs/data_model.md)
+- [Privacy](docs/privacy.md)
+- [Change request, fictional training example](docs/change_request_training_example.md)
+
+## Data source and licence
+
+Data: Daniel Geh and Helen Reeves, Newcastle University, [doi:10.25405/data.ncl.19590727.v2](https://doi.org/10.25405/data.ncl.19590727.v2), CC BY 4.0. See [DATA_NOTICE.md](DATA_NOTICE.md). The code has no software licence.

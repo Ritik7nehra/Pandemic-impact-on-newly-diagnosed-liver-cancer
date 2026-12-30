@@ -1,0 +1,4 @@
+# For liver_cancer_eda.ipynb
+-r requirements.txt
+ipykernel==7.4.0
+nbformat==5.11.1

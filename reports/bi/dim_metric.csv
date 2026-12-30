@@ -1,0 +1,27 @@
+metric_id,name,definition,unit,change_row_holds,method,primary
+M01,Referrals,Records with a new diagnosis referred in the window.,count,rate ratio,Exact conditional Poisson,True
+M02,Symptomatic presentation,Symptomatic / all records.,%,difference (points),Wilson; Newcombe,False
+M03,Surveillance presentation,Found by surveillance / all records.,%,difference (points),Wilson; Newcombe,False
+M04,Incidental presentation,Incidental / all records.,%,difference (points),Wilson; Newcombe,False
+M05,Presentation route distribution,Three presentation routes by cohort.,Cramer's V,association,Chi-square,True
+M06,Median tumour size,Median diameter where recorded.,mm,difference of medians,Bootstrap; Mann-Whitney,True
+M07,Mean tumour size,Mean diameter where recorded.,mm,difference of means,Welch t-test,False
+M08,Advanced stage,HCC: BCLC C or D. ICC: TNM IV. Denominator: stage recorded.,%,difference (points),Wilson; Newcombe,False
+M09,TNM stage distribution,TNM stage by cohort.,Cramer's V,association,Chi-square,False
+M10,BCLC stage distribution,BCLC stage by cohort.,Cramer's V,association,Chi-square,False
+M11,Spontaneous haemorrhage,Haemorrhage / records with the flag recorded.,%,difference (points),Wilson; Newcombe; Fisher exact,False
+M12,Curative-intent first treatment,"OLTx, resection or ablation / treatment recorded.",%,difference (points),Wilson; Newcombe,False
+M13,Supportive care only,Supportive care / treatment recorded.,%,difference (points),Wilson; Newcombe,False
+M14,Median wait to first treatment,Months from MDT to treatment; active treatment with a non-negative time.,months,difference of medians,Bootstrap; Mann-Whitney,False
+M15,Consistent surveillance,Consistent / programme patients with adherence recorded.,%,difference (points),Wilson; Newcombe,False
+M16,6-month survival,Alive 6 months after MDT discussion.,%,difference (points),Exact proportion or Kaplan-Meier,False
+M17,9-month survival,Alive 9 months after MDT discussion. 9 months is the longest horizon every living patient reached.,%,difference (points),Exact proportion or Kaplan-Meier,False
+M18,Median survival,Kaplan-Meier median from MDT discussion.,months,difference of medians,Kaplan-Meier,False
+M19,Mean survival within 9 months,Restricted mean survival time to 9 months.,months,difference of means,Kaplan-Meier area; Greenwood,False
+M20,Survival curves compared,Log-rank test over all follow-up.,p-value,test only,Log-rank,False
+M21,Adjusted hazard ratio,"Pandemic vs pre-pandemic, adjusted for age and gender (stratified by type for All PLC).",hazard ratio,hazard ratio,Cox regression,False
+M22,"Adjusted hazard ratio, 9-month follow-up","As M21 with everyone censored at 9 months, so follow-up is equal.",hazard ratio,hazard ratio,Cox regression,False
+M23,Median age,Median age in years.,years,difference of medians,Bootstrap; Mann-Whitney,False
+M24,Performance status 0-1,PS 0 or 1 / PS recorded.,%,difference (points),Wilson; Newcombe,False
+M25,Male,Male / all records.,%,difference (points),Wilson; Newcombe,False
+M26,Cirrhosis,Cirrhosis / records with the flag recorded.,%,difference (points),Wilson; Newcombe,False

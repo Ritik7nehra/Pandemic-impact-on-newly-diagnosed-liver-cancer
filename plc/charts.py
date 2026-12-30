@@ -1,0 +1,117 @@
+"""Aggregate-only figures shared by the Streamlit app and the static page.
+
+One colour per cohort everywhere. The pair was checked for colour-vision
+separation and contrast on the dashboard's dark panel colour.
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+
+from plc import config, privacy, stats
+
+COHORT_COLORS = {config.PRE: "#338ced", config.PAN: "#e76624"}
+INK, MUTED, GRID = "#f8fafc", "#a7b0c0", "rgba(255,255,255,0.10)"
+MIN_AT_RISK = 10
+
+
+def _layout(fig: go.Figure, title: str, x_title: str = "", y_title: str = "", height: int = 380) -> go.Figure:
+    fig.update_layout(
+        template="plotly_dark",
+        title=dict(text=title, x=0.01, xref="container", xanchor="left", y=0.98, yref="container", yanchor="top", font=dict(size=16, color=INK)),
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(color=INK),
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0, font=dict(color=MUTED), traceorder="normal"),
+        margin=dict(l=10, r=40, t=84, b=40), height=height, bargap=0.3, bargroupgap=0.08,
+    )
+    fig.update_xaxes(title=x_title, gridcolor=GRID, zeroline=False, tickfont=dict(color=MUTED), automargin=True)
+    fig.update_yaxes(title=y_title, gridcolor=GRID, zeroline=False, tickfont=dict(color=MUTED), automargin=True)
+    return fig
+
+
+def cohort_share(df: pd.DataFrame, column: str, title: str, order: tuple[str, ...] = ()) -> go.Figure:
+    """Share of each category within each cohort, as paired horizontal bars."""
+    data = privacy.distribution(df, column) if len(df) else pd.DataFrame(columns=["Cohort", "Category", "Cases", "Percent"])
+    present = list(data["Category"].unique())
+    categories = [c for c in order if c in present]
+    categories += sorted(c for c in present if c not in categories)
+    fig = go.Figure()
+    for cohort, color in COHORT_COLORS.items():
+        rows = data[data["Cohort"] == cohort].set_index("Category").reindex(categories)
+        if rows["Percent"].isna().all():
+            continue
+        cases = ["not shown" if np.isnan(n) else f"{n:.0f}" for n in rows["Cases"].astype(float)]
+        fig.add_bar(
+            y=categories, x=rows["Percent"], orientation="h", name=cohort, marker=dict(color=color, cornerradius=4),
+            text=["" if np.isnan(v) else f"{v:.0f}%" for v in rows["Percent"]], textposition="outside", cliponaxis=False,
+            customdata=cases, hovertemplate="%{y}<br>%{x:.1f}% (cases: %{customdata})<extra>" + cohort + "</extra>",
+        )
+    fig.update_yaxes(autorange="reversed")
+    fig.update_xaxes(range=[0, max(10, float(data["Percent"].max() if len(data) else 0) * 1.18)])
+    return _layout(fig, title, x_title="% of cohort", height=max(300, 120 + 48 * len(categories)))
+
+
+def monthly_referrals(df: pd.DataFrame) -> go.Figure:
+    fig = go.Figure()
+    for cohort, color in COHORT_COLORS.items():
+        counts = df.loc[df["Cohort"] == cohort, "Month_Order"].value_counts().reindex(range(1, 13), fill_value=0)
+        if not counts.sum():
+            continue
+        shown = counts.where(~counts.between(1, config.SMALL_CELL - 1))
+        fig.add_scatter(x=list(config.WINDOW_MONTHS), y=shown, name=cohort, mode="lines+markers",
+                        line=dict(color=color, width=2), marker=dict(size=8), connectgaps=False)
+    fig.update_yaxes(rangemode="tozero")
+    fig.update_layout(hovermode="x unified")
+    return _layout(fig, "Did monthly referrals change?", x_title="Month of study window (March to February)", y_title="Referrals")
+
+
+def referrals_by_type(df: pd.DataFrame) -> go.Figure:
+    counts = privacy.suppress_counts(pd.crosstab(df["Cohort"], df["Cancer_Type_Simple"]))
+    fig = go.Figure()
+    for cohort, color in COHORT_COLORS.items():
+        if cohort not in counts.index:
+            continue
+        row = counts.loc[cohort]
+        fig.add_bar(x=list(row.index), y=row.to_numpy(), name=cohort, marker=dict(color=color, cornerradius=4),
+                    text=["" if np.isnan(v) else f"{v:.0f}" for v in row], textposition="outside", cliponaxis=False)
+    return _layout(fig, "Which cancer type saw the bigger fall?", y_title="Referrals")
+
+
+def median_wait(table: pd.DataFrame) -> go.Figure:
+    rows = table[(table["metric_id"] == "M14") & (table["cohort"] != "Change")]
+    fig = go.Figure()
+    for cohort, color in COHORT_COLORS.items():
+        sub = rows[rows["cohort"] == cohort]
+        fig.add_bar(x=sub["population"], y=sub["value"], name=cohort, marker=dict(color=color, cornerradius=4),
+                    text=["" if np.isnan(v) else f"{v:.1f}" for v in sub["value"]], textposition="outside", cliponaxis=False)
+    return _layout(fig, "Did the wait to first treatment change?", y_title="Median months from MDT")
+
+
+def survival_curves(df: pd.DataFrame, population: str) -> go.Figure:
+    """Kaplan-Meier survival read at whole months, stopped when fewer than MIN_AT_RISK remain."""
+    frame = df if population == "All PLC" else df[df["Cancer_Type_Simple"] == population]
+    fig = go.Figure()
+    for cohort, color in COHORT_COLORS.items():
+        sub = frame[frame["Cohort"] == cohort]
+        time, event = sub["Survival_Months"].to_numpy(float), sub["Death_Flag"].to_numpy(bool)
+        months = [m for m in range(0, 34) if (time >= m).sum() >= MIN_AT_RISK]
+        if len(months) < 2:
+            continue
+        survival = [100.0] + [stats.survival_at(time, event, m)["value"] * 100 for m in months[1:]]
+        at_risk = [int((time >= m).sum()) for m in months]
+        fig.add_scatter(x=months, y=survival, name=cohort, mode="lines", line=dict(color=color, width=2, shape="hv"),
+                        customdata=at_risk, hovertemplate="%{y:.0f}% alive, %{customdata} at risk")
+    fig.update_yaxes(range=[0, 101])
+    fig.update_xaxes(range=[0, 33])
+    fig.update_layout(hovermode="x unified")
+    fig.add_vline(x=9, line=dict(color=MUTED, width=1, dash="dot"))
+    return _layout(fig, f"How long did patients live: {population}?", x_title="Months from MDT discussion", y_title="% alive")
+
+
+def missingness(table: pd.DataFrame) -> go.Figure:
+    rows = table[table["All PLC"] > 0]
+    fig = go.Figure(go.Bar(x=rows["All PLC"], y=rows["column"], orientation="h", marker=dict(color="#338ced", cornerradius=4),
+                           text=[f"{v:.0f}%" for v in rows["All PLC"]], textposition="outside", cliponaxis=False))
+    fig.update_yaxes(autorange="reversed")
+    fig.update_xaxes(range=[0, 108])
+    return _layout(fig, "Which fields are incomplete?", x_title="% of records missing", height=120 + 24 * len(rows))

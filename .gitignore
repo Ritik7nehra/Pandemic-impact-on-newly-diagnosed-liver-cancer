@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Row-level outputs and local data
+build/
+*.db
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+.DS_Store

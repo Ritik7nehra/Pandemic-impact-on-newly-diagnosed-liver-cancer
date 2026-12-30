@@ -161,7 +161,7 @@ The dashboard, exports and static page show aggregates, hide counts of 1-4 and w
 | Item | Status |
 |------|--------|
 | Tests, lint, data and report builds | Run locally on macOS with Python 3.11 |
-| CI workflow | Written; **not yet run on GitHub** |
+| CI workflow | Passed on GitHub on 30 December 2026 |
 | Dashboard | Run locally |
 | Public deployment | **Not done** |
 | Live Claude API call | **Not done** |

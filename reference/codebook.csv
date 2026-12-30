@@ -1,0 +1,60 @@
+column,code,label
+Cancer,1,Y
+Cancer,2,N
+Year,1,Prepandemic
+Year,2,Pandemic
+Bleed,1,N
+Bleed,2,Y
+Mode_Presentation,1,Surveillance
+Mode_Presentation,2,Incidental
+Mode_Presentation,3,Symptomatic
+Gender,1,M
+Gender,2,F
+Etiology,0,No established CLD
+Etiology,1,ARLD
+Etiology,2,NAFLD
+Etiology,3,HCV
+Etiology,4,HH
+Etiology,5,PBC/AIH
+Etiology,6,HBV
+Etiology,7,Other
+Cirrhosis,1,N
+Cirrhosis,2,Y
+HCC_TNM_Stage,1,I
+HCC_TNM_Stage,2,II
+HCC_TNM_Stage,3,IIIA+IIIB
+HCC_TNM_Stage,4,IV
+HCC_BCLC_Stage,0,0
+HCC_BCLC_Stage,1,A
+HCC_BCLC_Stage,2,B
+HCC_BCLC_Stage,3,C
+HCC_BCLC_Stage,4,D
+ICC_TNM_Stage,1,I
+ICC_TNM_Stage,2,II
+ICC_TNM_Stage,3,III
+ICC_TNM_Stage,4,IV
+Treatment_grps,1,OLTx
+Treatment_grps,2,Resection
+Treatment_grps,3,Ablation
+Treatment_grps,4,TACE
+Treatment_grps,5,SIRT
+Treatment_grps,6,Medical
+Treatment_grps,7,Supportive care
+Alive_Dead,1,Alive
+Alive_Dead,2,Dead
+Type_of_incidental_finding,1,Primary care—routine
+Type_of_incidental_finding,2,Secondary care—routine
+Type_of_incidental_finding,3,Primary care—acute
+Type_of_incidental_finding,4,Secondary care—acute
+Surveillance_programme,1,Y
+Surveillance_programme,2,N
+Surveillance_effectiveness,1,Consistent
+Surveillance_effectiveness,2,Inconsistent
+Surveillance_effectiveness,3,Missed
+Mode_of_surveillance_detection,1,US
+Mode_of_surveillance_detection,2,AFP alone
+Mode_of_surveillance_detection,3,CT/MRI
+Date_incident_surveillance_scan,1,Y
+Date_incident_surveillance_scan,2,N
+Prev_known_cirrhosis,1,Y
+Prev_known_cirrhosis,2,N

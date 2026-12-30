@@ -1,0 +1,29 @@
+# Traceability: requirement to analysis to test
+
+`tests/test_docs.py` checks that every requirement has a row here and that every test and metric named below exists. It does not judge whether a test is sufficient.
+
+| Requirement | Analysis or code | Tests |
+|-------------|------------------|-------|
+| REQ-01 Referral volume | M01 | `test_referrals_add_up`, `test_cohort_counts_match_the_paper`, `test_rate_ratio_of_equal_counts_is_one`, `test_query_matches_python` |
+| REQ-02 Presentation | M02, M03, M04, M05 | `test_presentation_shares_total_100`, `test_newcombe_matches_published_worked_example`, `test_chi_square_uses_monte_carlo_for_small_counts_and_repeats` |
+| REQ-03 Disease extent | M06, M07, M08, M09, M10, M11 | `test_published_reconciliation_does_not_get_worse`, `test_hcc_stage_p_value_does_not_follow_from_the_printed_counts`, `test_chi_square_matches_scipy_for_large_counts`, `test_wilson_interval` |
+| REQ-04 Treatment and waiting | M12, M13, M14 | `test_treatment_category`, `test_query_matches_python`, `test_published_reconciliation_does_not_get_worse` |
+| REQ-05 Survival | M16, M17, M18, M19, M20, M21, M22 | `test_kaplan_meier_matches_scipy`, `test_median_is_first_time_at_or_below_half`, `test_log_rank_matches_scipy`, `test_survival_is_exact_without_early_censoring`, `test_survival_uses_kaplan_meier_with_early_censoring`, `test_restricted_mean_without_censoring_is_mean_of_truncated_times`, `test_cox_ratio_matches_a_direct_partial_likelihood`, `test_nobody_is_censored_before_the_nine_month_horizon`, `test_icc_survival_reproduces_the_paper` |
+| REQ-06 Surveillance | M15 | `test_every_metric_is_computed_for_its_populations` |
+| REQ-07 Case mix | M23, M24, M25, M26 | `test_every_metric_is_computed_for_its_populations` |
+| REQ-08 Data checks | `plc/quality.py`: DQ01-DQ13, RC01-RC05 | `test_bad_values_stop_the_pipeline`, `test_out_of_range_and_duplicates_are_warnings`, `test_missing_column_short_circuits`, `test_follow_up_check_finds_a_short_follow_up`, `test_reconciliation_detects_altered_values`, `test_reconciliation_detects_dropped_rows`, `test_source_file_passes_all_error_checks` |
+| REQ-09 Reproducibility | `prepare_data.py`, `run_analysis.py` | `test_committed_clean_file_matches_the_pipeline`, `test_committed_reports_are_up_to_date`, `test_no_rows_dropped_and_missing_values_stay_missing`, `test_dictionary_covers_every_output_column` |
+| REQ-10 Complete default view | `app.py` | `test_default_view_includes_every_record`, `test_icc_patients_can_be_viewed_alone`, `test_narrow_filters_do_not_break_the_page` |
+| REQ-11 Aggregate and suppressed outputs | `plc/privacy.py`, `app.py` | `test_small_cells_and_small_complements_are_hidden`, `test_second_cell_is_hidden_so_the_first_cannot_be_subtracted`, `test_change_row_is_hidden_when_a_cohort_is`, `test_suppressed_counts_hide_two_cells_per_row`, `test_distribution_never_reports_a_small_count`, `test_small_selection_shows_nothing`, `test_row_level_data_is_off_by_default` |
+| REQ-12 Executive summary | `plc/report.py` | `test_committed_reports_are_up_to_date` |
+| REQ-13 Grounded AI wording | `plc/narrative.py` | `test_facts_carry_no_values`, `test_bad_wording_is_rejected`, `test_sentence_rules`, `test_a_model_cannot_drop_or_invent_a_result`, `test_accepted_draft_is_labelled_and_numbers_come_from_the_table`, `test_incomplete_responses_fall_back`, `test_request_through_the_real_sdk_against_a_local_server` |
+| REQ-14 Demo without study data | `plc/synthetic.py` | `test_synthetic_data_has_no_errors`, `test_runs_on_synthetic_data`, `test_command_line_uses_synthetic_data_unless_told_otherwise` |
+| REQ-15 SQL and data model | `sql/`, `plc/mart.py` | `test_every_query_is_tested`, `test_query_matches_python`, `test_fact_table_keeps_every_record` |
+| REQ-16 Source file check | `plc/source.py`, `reference/codebook.csv` | `test_matching_files_pass`, `test_a_changed_cell_is_counted_in_its_column`, `test_source_command_prints_counts_not_values`, `test_codebook_covers_every_label_in_the_repository_file` |
+
+## Gaps
+
+- M15, M23-M26 are checked only for being computed and, where published, by reconciliation. They have no dedicated hand-worked test.
+- Charts are not tested for appearance. The dashboard tabs were checked by eye at one window size.
+- The narrative has not been tested against the live API.
+- The source check is tested on a made-up workbook. The real file is not in the repository, so CI does not repeat the comparison.

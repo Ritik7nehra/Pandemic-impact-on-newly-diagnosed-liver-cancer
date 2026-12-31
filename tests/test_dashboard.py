@@ -3,10 +3,11 @@ import json
 import re
 
 import numpy as np
+import pandas as pd
 import pytest
 
 import generate_static_dashboard as generator
-from plc import config, metrics, page, privacy, quality, synthetic, transform
+from plc import config, metrics, page, privacy, publication, quality, synthetic, transform
 
 ALL, HCC, ICC = config.POPULATIONS
 # Metrics the page states that count categories of one of its charts.
@@ -27,6 +28,12 @@ REPORTED_MISSING = {
     "size": ("Size", "Unknown"), "bclc": ("HCC_BCLC_Stage", "Not recorded"), "tnm": ("ICC_TNM_Stage", "Not recorded"),
     "programme": ("Surveillance_programme", "Not recorded"), "fitness": ("PS", "Not recorded"),
     "etiology": ("Etiology", "Not recorded"), "cirrhosis": ("Cirrhosis", "Not recorded"),
+}
+# The chart each of the paper's count tables shares records with.
+COMPARED = {
+    "Mode_Presentation": "presentation", "HCC_BCLC_Stage": "bclc", "ICC_TNM_Stage": "tnm", "Surveillance_programme": "programme",
+    "Surveillance_effectiveness": "adherence", "Mode_of_surveillance_detection": "detection", "Type_of_incidental_finding": "incidental",
+    "Treatment_grps": "treatment", "Gender": "gender", "PS": "fitness", "Etiology": "etiology", "Cirrhosis": "cirrhosis",
 }
 
 
@@ -125,9 +132,55 @@ def test_hidden_metrics_carry_no_value(data):
     assert all(row["change"] is None and row["p"] is None and row["pHolm"] is None for row in hidden)
 
 
-def solvable_small_counts(data: dict, records) -> tuple[int, list]:
+def labels(values: pd.Series) -> pd.Series:
+    if pd.api.types.is_numeric_dtype(values):
+        values = values.astype("Int64")
+    return values.astype("string").fillna("Not recorded")
+
+
+def comparison_cells(comparison: pd.DataFrame, derived: pd.DataFrame, cells: dict, truth: list) -> list:
+    """Add the paper's own categories as cells. Returns how each table adds up to what the page charts."""
+    variables = {v.key: v for v in page.VARIABLES}
+    sums = []
+    tables = comparison[comparison["measure"].str.startswith("count:")][["population", "measure"]].drop_duplicates()
+    for kind, measure in tables.itertuples(index=False):
+        column = measure.partition(":")[2]
+        route = publication.APPLIES_TO.get(column)
+        everyone = derived[derived["Cancer_Type_Simple"] == kind]
+        for cohort in config.COHORTS:
+            frame = everyone[everyone["Cohort"] == cohort]
+            routed = frame[frame["Mode_Presentation"] == route] if route else frame
+            table = []
+            for level in sorted(set(labels(everyone[column]))):
+                cell = ("paper " + column, kind, cohort, level)
+                cells[cell] = len(truth)
+                truth.append(int((labels(routed[column]) == level).sum()))
+                table.append(cell)
+            # The table adds up to everyone of that type, or everyone who came by its route.
+            whole = [c for c in cells if c[:3] == ("presentation", kind, cohort) and (route is None or c[3] == route)]
+            sums.append((table, whole))
+            variable = variables.get(COMPARED.get(column))
+            if variable is None:
+                continue
+            charted = page._frame(derived, variable, kind)
+            pairs = set(zip(labels(everyone[column]), labels(everyone[variable.column]), strict=True))
+            for chart_cell in [c for c in cells if c[:3] == (variable.key, kind, cohort)]:
+                same = [("paper " + column, kind, cohort, level) for level, category in pairs if category == chart_cell[3]]
+                extra = sum(truth[cells[c]] for c in same) - truth[cells[chart_cell]]
+                others = [chart_cell]
+                if extra:  # recorded for someone the chart leaves out, such as a scan result outside the programme
+                    assert len(charted) < len(everyone)
+                    others.append(("outside " + column, kind, cohort, chart_cell[3]))
+                    cells[others[-1]] = len(truth)
+                    truth.append(int(extra))
+                sums.append((same, others))
+    return sums
+
+
+def solvable_small_counts(data: dict, records, comparison: pd.DataFrame | None = None) -> tuple[int, list]:
     """Every bar, total, pooled bar, metric share and missing-value share is a sum of the same cells.
 
+    With `comparison`, the counts from the published paper that the repository states are added to them.
     Returns how many cells are small, and which of them can be solved for. Counts of missing values are
     left out of the second: they are published as data quality.
     """
@@ -143,6 +196,7 @@ def solvable_small_counts(data: dict, records) -> tuple[int, list]:
                 for category in sorted(set(everyone)):
                     cells[(variable.key, kind, cohort, category)] = len(truth)
                     truth.append(int(((frame["Cohort"] == cohort) & (values == category)).sum()))
+    sums = [] if comparison is None else comparison_cells(comparison, derived, cells, truth)
     truth = np.array(truth, float)
     equations = []
 
@@ -201,18 +255,29 @@ def solvable_small_counts(data: dict, records) -> tuple[int, list]:
         for cohort in config.COHORTS:
             state(terms(key, [HCC], cohort) + [(("presentation", HCC, cohort, route), -1)], 0)
 
+    for parts, whole in sums:
+        state([(cell, 1) for cell in parts] + [(cell, -1) for cell in whole], 0)
+    if comparison is not None:
+        for cell in [c for c in cells if c[0].startswith("paper ") and c[3] == "Not recorded"]:
+            state([(cell, 1)], truth[cells[cell]])  # more than the data quality report says, so no kinder
+        for row in comparison[comparison["published"] != publication.HIDDEN].itertuples():
+            if row.measure.startswith("count:"):
+                counted = [("paper " + row.measure[6:], row.population, row.cohort, level) for level in row.level.split("|")]
+                state([(cell, 1) for cell in counted], sum(truth[cells[cell]] for cell in counted))
+
     stated = np.array(equations)
     rank = np.linalg.matrix_rank(stated)
     solvable = [
         cell for cell, i in cells.items()
-        if 0 < truth[i] < config.SMALL_CELL and cell[3] not in privacy.MISSING
+        if 0 < truth[i] < config.SMALL_CELL and cell[3] not in privacy.MISSING and not cell[0].startswith("outside ")
         and np.linalg.matrix_rank(np.vstack([stated, np.eye(len(truth))[i]])) == rank
     ]
     return int(((truth > 0) & (truth < config.SMALL_CELL)).sum()), solvable
 
 
 def test_nothing_published_together_solves_for_a_small_count(data, study):
-    small, solvable = solvable_small_counts(data, study)
+    comparison = pd.read_csv(publication.PUBLISHED_PATH, dtype={"level": str, "published": str}, keep_default_na=False)
+    small, solvable = solvable_small_counts(data, study, comparison)
     assert small > 0
     assert solvable == []
 

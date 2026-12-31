@@ -31,16 +31,47 @@ def test_nobody_is_censored_before_the_nine_month_horizon(study):
 def test_published_reconciliation_does_not_get_worse(study, study_table):
     result = publication.reconcile_published(study, study_table)
     assert len(result) == 170
-    assert (result["status"] == "match").sum() >= 161
+    assert (result["status"] == "differs").sum() <= 9
+    assert (result["status"] == publication.HIDDEN).sum() == 38
 
 
-def test_hcc_stage_p_value_does_not_follow_from_the_printed_counts():
-    """Uses only figures printed in the paper. ICC is the control: there the two agree."""
-    published = pd.read_csv(publication.PUBLISHED_PATH, dtype={"level": str}, keep_default_na=False)
-    printed = published[(published["measure"] == "p_value") & (published["level"] == "M09")].set_index("population")["published"]
-    for population, from_counts, as_printed in (("HCC", 0.426, 0.192), ("ICC", 0.002, 0.002)):
-        rows = published[published["measure"] == f"count:{population}_TNM_Stage"]
-        counts = rows.pivot(index="cohort", columns="level", values="published")
+def test_the_comparison_repeats_no_count_from_1_to_4(study, study_table):
+    result = publication.reconcile_published(study, study_table)
+    hidden = result["status"] == publication.HIDDEN
+    assert (result.loc[hidden, ["published", "computed"]] == publication.HIDDEN).all().all()
+    shown = result[result["measure"].str.startswith("count:") & ~hidden]
+    for column in ("published", "computed"):
+        assert not shown[column].astype(float).between(1, config.SMALL_CELL - 1).any()
+
+
+def test_a_table_total_cannot_give_back_a_hidden_count(study):
+    """Within one table and period, what is not shown is at least two counts adding up to 5 or more."""
+    published = pd.read_csv(publication.PUBLISHED_PATH, dtype={"level": str, "published": str}, keep_default_na=False)
+    counts = published[published["measure"].str.startswith("count:")]
+    for (population, measure, cohort), table in counts.groupby(["population", "measure", "cohort"]):
+        column = measure.partition(":")[2]
+        rows = study[(study["Cancer_Type_Simple"] == population) & (study["Cohort"] == cohort)]
+        if column in publication.APPLIES_TO:
+            rows = rows[rows["Mode_Presentation"] == publication.APPLIES_TO[column]]
+        values = rows[column].dropna()
+        if pd.api.types.is_numeric_dtype(values):
+            values = values.astype("Int64")
+        shown = {level for row in table.itertuples() if row.published != publication.HIDDEN for level in row.level.split("|")}
+        unseen = values.astype("string").value_counts().drop(labels=list(shown), errors="ignore")
+        if (unseen < config.SMALL_CELL).any():
+            assert len(unseen) >= 2 and unseen.sum() >= config.SMALL_CELL, (population, column, cohort)
+
+
+def test_hcc_stage_p_value_does_not_follow_from_the_printed_counts(study):
+    """HCC uses only figures printed in the paper. ICC is the control: there the two agree.
+
+    Some ICC stage counts are small and not repeated in the repository, so ICC is counted from the data.
+    """
+    published = pd.read_csv(publication.PUBLISHED_PATH, dtype={"level": str, "published": str}, keep_default_na=False)
+    printed = published[(published["measure"] == "p_value") & (published["level"] == "M09")].set_index("population")["published"].astype(float)
+    hcc = published[published["measure"] == "count:HCC_TNM_Stage"].pivot(index="cohort", columns="level", values="published").astype(float)
+    icc = study[study["Cancer_Type_Simple"] == "ICC"]
+    for population, counts, from_counts, as_printed in (("HCC", hcc, 0.426, 0.192), ("ICC", pd.crosstab(icc["Cohort"], icc["ICC_TNM_Stage"]), 0.002, 0.002)):
         assert counts.shape == (2, 4)
         assert chi2_contingency(counts, correction=False).pvalue == pytest.approx(from_counts, abs=0.0005)
         assert printed[population] == as_printed

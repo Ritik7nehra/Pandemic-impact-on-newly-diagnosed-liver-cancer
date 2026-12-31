@@ -74,6 +74,15 @@ Metrics M01 to M26 are defined once in [`plc/metrics.py`](../plc/metrics.py). Th
 | REQ-14 | Demonstrate the project without study data |
 | REQ-15 | Offer the data as a simple analytical model with SQL that agrees with Python |
 | REQ-16 | Show that the repository data matches the authors' published file |
+| REQ-17 | Rebuild the data model in SQL with dbt, run the data checks there and show it agrees with Python |
+| REQ-18 | Show claims analysis and a quality measure on fabricated records, labelled as a simulation |
+| REQ-19 | Offer an Excel workbook that reconciles with Python and holds no patient rows |
+| REQ-20 | Check the survival and regression results independently in R, and test the proportional-hazards assumption |
+| REQ-21 | Model symptomatic presentation and 9-month death with internal validation, for description only |
+| REQ-22 | State what the group sizes could detect, and design a hypothetical reminder trial analysed on simulated data |
+| REQ-23 | Show whether monthly referrals left their usual variation, and set out how surveillance could be improved |
+| REQ-24 | Offer the same figures, keyed on metric ID, to Tableau, Power BI and a cloud warehouse, from aggregates and made-up records only |
+| REQ-25 | List each demonstrated skill with its evidence file and status, and show screenshots of aggregate views only |
 
 [traceability.md](traceability.md) links each requirement to code and tests.
 

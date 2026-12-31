@@ -15,8 +15,12 @@ The study had already been published when this was written, so these methods are
 | Median survival | Kaplan-Meier: first time survival is 0.5 or less | Log-rank |
 | Mean survival to 9 months | Restricted mean with Greenwood standard error | Interval for the difference |
 | Hazard ratio | Cox model adjusted for age and gender; stratified by cancer type when pooled | Wald |
+| Symptomatic presentation; death within 9 months (HCC) | Logistic regression, validated by bootstrap | Wald |
+| Monthly referrals | c-chart with limits from the pre-pandemic months ([quality_improvement.md](quality_improvement.md)) | Special-cause rules |
 
-The Cox model leaves out stage, tumour size and presentation on purpose. They may be changed by the period itself, so adjusting for them would remove part of what is being described. The proportional-hazards assumption has **not** been formally tested. The second hazard ratio (M22) censors everyone at 9 months so follow-up is equal.
+The Cox model leaves out stage, tumour size and presentation on purpose. They may be changed by the period itself, so adjusting for them would remove part of what is being described. The proportional-hazards assumption is tested in R (`cox.zph`); no test gave p below 0.05, which with groups this small is not proof that hazards are proportional. The second hazard ratio (M22) censors everyone at 9 months so follow-up is equal.
+
+R recomputes the Kaplan-Meier, log-rank, Cox and logistic results from the source file as a check on the Python code. Results, models, detectable differences and a hypothetical trial are in [reports/statistics.md](../reports/statistics.md). Those logistic models were added later and their p-values are not part of the Holm adjustment below.
 
 ## Multiple comparisons
 

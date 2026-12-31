@@ -55,15 +55,17 @@ def suppress_metrics(table: pd.DataFrame, threshold: int = config.SMALL_CELL) ->
 def suppress_counts(counts: pd.DataFrame, threshold: int = config.SMALL_CELL) -> pd.DataFrame:
     """Mask small cells in a table with one row per group and one column per category.
 
-    When a row would have a single hidden cell, the next smallest is hidden too.
+    The next smallest cell is hidden as well while a row has a single hidden cell, or while its
+    hidden cells add up to a small count, because their total can be read from the other cells.
     """
     out = counts.astype(float)
     for index, row in out.iterrows():
         small = (row > 0) & (row < threshold)
-        if small.sum() == 1:
+        while small.any() and (small.sum() == 1 or row[small].sum() < threshold):
             others = row[(row > 0) & ~small]
-            if len(others):
-                small[others.idxmin()] = True
+            if others.empty:
+                break
+            small[others.idxmin()] = True
         out.loc[index, small] = np.nan
     return out
 
@@ -81,6 +83,6 @@ def distribution(df: pd.DataFrame, column: str, groups: tuple[str, ...] = config
             if not np.isnan(n) and n > 0:
                 rows.append((cohort, level, int(n), n / totals[cohort] * 100))
         hidden_total = totals[cohort] - np.nansum(shown.loc[cohort].to_numpy())
-        if hidden_total > 0:
+        if hidden_total >= config.SMALL_CELL:
             rows.append((cohort, "Suppressed (small counts)", np.nan, hidden_total / totals[cohort] * 100))
     return pd.DataFrame(rows, columns=["Cohort", "Category", "Cases", "Percent"])

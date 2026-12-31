@@ -83,6 +83,7 @@ Metrics M01 to M26 are defined once in [`plc/metrics.py`](../plc/metrics.py). Th
 | REQ-23 | Show whether monthly referrals left their usual variation, and set out how surveillance could be improved |
 | REQ-24 | Offer the same figures, keyed on metric ID, to Tableau, Power BI and a cloud warehouse, from aggregates and made-up records only |
 | REQ-25 | List each demonstrated skill with its evidence file and status, and show screenshots of aggregate views only |
+| REQ-26 | Offer an interactive page that needs no server and holds only suppressed aggregates |
 
 [traceability.md](traceability.md) links each requirement to code and tests.
 

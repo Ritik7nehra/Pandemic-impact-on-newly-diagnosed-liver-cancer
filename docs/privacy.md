@@ -19,6 +19,8 @@ Open licensing does not remove re-identification risk: 334 of 450 rows are uniqu
 | Tests and AI demonstrations use fabricated records | `plc/synthetic.py` |
 | The row-level SQLite file is written to `build/`, which Git ignores | `plc/mart.py`, `.gitignore` |
 | Streamlit usage statistics are turned off | `.streamlit/config.toml` |
+| The dbt database (record-level and unsuppressed) is written to `dbt/target/`, which Git ignores | `dbt/profiles.yml`, `.gitignore` |
+| dbt usage statistics and DuckDB extension downloads are turned off | `dbt/dbt_project.yml`, `dbt/profiles.yml` |
 
 ## What these controls do not do
 

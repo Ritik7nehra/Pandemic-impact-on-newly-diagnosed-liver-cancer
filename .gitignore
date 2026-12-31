@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .venv/
+.venv-dbt/
 venv/
 
 # Row-level outputs and local data
@@ -14,3 +15,10 @@ build/
 .streamlit/secrets.toml
 
 .DS_Store
+
+# dbt output. dbt/target holds a record-level DuckDB file.
+dbt/target/
+dbt/logs/
+dbt/.user.yml
+*.duckdb
+*.duckdb.wal

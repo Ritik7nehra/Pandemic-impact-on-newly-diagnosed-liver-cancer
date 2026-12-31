@@ -9,6 +9,9 @@ import pandas as pd
 from plc import config, metrics, stats
 
 PUBLISHED_PATH = config.ROOT / "reference" / "published_values.csv"
+# Stands in for a count the paper prints but this repository does not repeat: one from 1 to 4, or one that
+# would let such a count be worked out.
+HIDDEN = "hidden"
 
 # Fields that are only meaningful for one presentation route.
 APPLIES_TO = {
@@ -57,14 +60,17 @@ def _compute(df: pd.DataFrame, table: pd.DataFrame, row) -> float:
 
 
 def reconcile_published(df: pd.DataFrame, table: pd.DataFrame, path: Path = PUBLISHED_PATH) -> pd.DataFrame:
-    published = pd.read_csv(path, dtype={"level": str}, keep_default_na=False)
-    computed = np.array([_compute(df, table, row) for row in published.itertuples()])
+    published = pd.read_csv(path, dtype={"level": str, "published": str}, keep_default_na=False)
+    hidden = published["published"].eq(HIDDEN)
+    printed = pd.to_numeric(published["published"].mask(hidden)).to_numpy(float)
+    computed = np.array([np.nan if skip else _compute(df, table, row) for row, skip in zip(published.itertuples(), hidden, strict=True)])
     out = published.drop(columns="tolerance")
-    out["computed"] = computed.round(3)
-    matches = np.abs(computed - published["published"].to_numpy(float)) <= published["tolerance"].to_numpy(float) + 1e-9
-    out["status"] = np.where(matches, "match", "differs")
+    out["published"] = pd.Series(printed, dtype=object).mask(hidden, HIDDEN)
+    out["computed"] = pd.Series(computed.round(3), dtype=object).mask(hidden, HIDDEN)
+    matches = np.abs(computed - printed) <= published["tolerance"].to_numpy(float) + 1e-9
+    out["status"] = np.select([hidden, matches], [HIDDEN, "match"], "differs")
     out["explanation"] = [
-        "" if ok else KNOWN_DIFFERENCES.get((row.measure, row.level, row.population), "Unexplained.")
-        for ok, row in zip(matches, published.itertuples(), strict=True)
+        "" if ok or skip else KNOWN_DIFFERENCES.get((row.measure, row.level, row.population), "Unexplained.")
+        for ok, skip, row in zip(matches, hidden, published.itertuples(), strict=True)
     ]
     return out

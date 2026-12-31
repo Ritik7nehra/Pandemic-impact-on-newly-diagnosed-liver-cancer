@@ -20,7 +20,7 @@ It takes a published dataset from question to cohort definition, data checks, an
 
 These are exploratory comparisons. After Holm correction for 30 tests, only the fall in referrals (all and HCC), the change in ICC TNM stage distribution and the shorter wait to treatment (all and HCC) stay below 0.05. Treat the rest as leads to check. Full text: [analysis_summary.md](analysis_summary.md).
 
-Of 170 values taken from the [published study](https://doi.org/10.1136/bmjgast-2021-000794), 161 are reproduced and 9 differ, 4 of them without a known reason ([details](docs/analysis_plan.md#comparison-with-the-published-study)).
+Of 170 values taken from the [published study](https://doi.org/10.1136/bmjgast-2021-000794), 38 are small counts, or would give one away, and are not repeated here. Of the other 132, 123 are reproduced and 9 differ, 4 of them without a known reason ([details](docs/analysis_plan.md#comparison-with-the-published-study)).
 
 ## Screenshots
 
@@ -140,7 +140,7 @@ flowchart LR
 | `dbt/` | Optional dbt models and data tests on DuckDB |
 | `r/` | R script that recomputes the survival and regression results |
 | `reports/` | Generated data-quality, statistics and published-value reports, R results, BI CSVs |
-| `reference/published_values.csv` | Figures transcribed from the study |
+| `reference/published_values.csv` | Figures transcribed from the study, with small counts hidden |
 | `tests/` | Automated tests |
 | `docs/` | Requirements, methods, traceability, privacy, data model |
 

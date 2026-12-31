@@ -16,15 +16,15 @@ HCC,count:Etiology,ARLD,Pandemic,33,0,Table 1
 HCC,count:Etiology,NAFLD,Pre-pandemic,69,0,Table 1
 HCC,count:Etiology,NAFLD,Pandemic,51,0,Table 1
 HCC,count:Etiology,HCV,Pre-pandemic,20,0,Table 1
-HCC,count:Etiology,HCV,Pandemic,4,0,Table 1
-HCC,count:Etiology,HBV,Pre-pandemic,3,0,Table 1
-HCC,count:Etiology,HBV,Pandemic,2,0,Table 1
-HCC,count:Etiology,HH,Pre-pandemic,6,0,Table 1
+HCC,count:Etiology,HCV,Pandemic,hidden,0,Table 1
+HCC,count:Etiology,HBV,Pre-pandemic,hidden,0,Table 1
+HCC,count:Etiology,HBV,Pandemic,hidden,0,Table 1
+HCC,count:Etiology,HH,Pre-pandemic,hidden,0,Table 1
 HCC,count:Etiology,HH,Pandemic,9,0,Table 1
 HCC,count:Etiology,PBC/AIH,Pre-pandemic,8,0,Table 1
-HCC,count:Etiology,PBC/AIH,Pandemic,3,0,Table 1
+HCC,count:Etiology,PBC/AIH,Pandemic,hidden,0,Table 1
 HCC,count:Etiology,Other,Pre-pandemic,0,0,Table 1
-HCC,count:Etiology,Other,Pandemic,2,0,Table 1
+HCC,count:Etiology,Other,Pandemic,hidden,0,Table 1
 HCC,count:Etiology,No established CLD,Pre-pandemic,22,0,Table 1
 HCC,count:Etiology,No established CLD,Pandemic,16,0,Table 1
 HCC,count:Gender,M,Pre-pandemic,146,0,Table 1
@@ -37,10 +37,10 @@ HCC,count:PS,1,Pre-pandemic,68,0,Table 1
 HCC,count:PS,1,Pandemic,32,0,Table 1
 HCC,count:PS,2,Pre-pandemic,37,0,Table 1
 HCC,count:PS,2,Pandemic,30,0,Table 1
-HCC,count:PS,3,Pre-pandemic,26,0,Table 1
-HCC,count:PS,3,Pandemic,17,0,Table 1
-HCC,count:PS,4,Pre-pandemic,2,0,Table 1
-HCC,count:PS,4,Pandemic,2,0,Table 1
+HCC,count:PS,3,Pre-pandemic,hidden,0,Table 1
+HCC,count:PS,3,Pandemic,hidden,0,Table 1
+HCC,count:PS,4,Pre-pandemic,hidden,0,Table 1
+HCC,count:PS,4,Pandemic,hidden,0,Table 1
 HCC,median:Age,,Pre-pandemic,72,0.05,Table 1
 HCC,median:Age,,Pandemic,71.5,0.05,Table 1
 HCC,median:Size,,Pre-pandemic,37,0.05,Table 1
@@ -63,12 +63,12 @@ HCC,count:HCC_TNM_Stage,IIIA+IIIB,Pre-pandemic,51,0,Table 1
 HCC,count:HCC_TNM_Stage,IIIA+IIIB,Pandemic,35,0,Table 1
 HCC,count:HCC_TNM_Stage,IV,Pre-pandemic,25,0,Table 1
 HCC,count:HCC_TNM_Stage,IV,Pandemic,15,0,Table 1
-HCC,count:Bleed,Y,Pre-pandemic,1,0,Table 1
+HCC,count:Bleed,Y,Pre-pandemic,hidden,0,Table 1
 HCC,count:Bleed,Y,Pandemic,5,0,Table 1
-HCC,count:Treatment_grps,OLTx,Pre-pandemic,5,0,Table 1
-HCC,count:Treatment_grps,OLTx,Pandemic,1,0,Table 1
-HCC,count:Treatment_grps,Resection,Pre-pandemic,3,0,Table 1
-HCC,count:Treatment_grps,Resection,Pandemic,3,0,Table 1
+HCC,count:Treatment_grps,OLTx,Pre-pandemic,hidden,0,Table 1
+HCC,count:Treatment_grps,OLTx,Pandemic,hidden,0,Table 1
+HCC,count:Treatment_grps,Resection,Pre-pandemic,hidden,0,Table 1
+HCC,count:Treatment_grps,Resection,Pandemic,hidden,0,Table 1
 HCC,count:Treatment_grps,Ablation,Pre-pandemic,21,0,Table 1
 HCC,count:Treatment_grps,Ablation,Pandemic,18,0,Table 1
 HCC,count:Treatment_grps,TACE,Pre-pandemic,41,0,Table 1
@@ -76,7 +76,7 @@ HCC,count:Treatment_grps,TACE,Pandemic,19,0,Table 1
 HCC,count:Treatment_grps,SIRT,Pre-pandemic,11,0,Table 1
 HCC,count:Treatment_grps,SIRT,Pandemic,8,0,Table 1
 HCC,count:Treatment_grps,Medical,Pre-pandemic,10,0,Table 1
-HCC,count:Treatment_grps,Medical,Pandemic,7,0,Table 1
+HCC,count:Treatment_grps,Medical,Pandemic,hidden,0,Table 1
 HCC,count:Treatment_grps,Supportive care,Pre-pandemic,99,0,Table 1
 HCC,count:Treatment_grps,Supportive care,Pandemic,64,0,Table 1
 HCC,count:Surveillance_programme,Y,Pre-pandemic,75,0,Table 1
@@ -89,16 +89,16 @@ HCC,count:Surveillance_effectiveness,Missed,Pre-pandemic,8,0,Table 1
 HCC,count:Surveillance_effectiveness,Missed,Pandemic,10,0,Table 1
 HCC,count:Mode_of_surveillance_detection,US,Pre-pandemic,48,0,Table 1
 HCC,count:Mode_of_surveillance_detection,US,Pandemic,22,0,Table 1
-HCC,count:Mode_of_surveillance_detection,AFP alone,Pre-pandemic,15,0,Table 1
-HCC,count:Mode_of_surveillance_detection,AFP alone,Pandemic,8,0,Table 1
-HCC,count:Mode_of_surveillance_detection,CT/MRI,Pre-pandemic,1,0,Table 1
-HCC,count:Mode_of_surveillance_detection,CT/MRI,Pandemic,2,0,Table 1
+HCC,count:Mode_of_surveillance_detection,AFP alone,Pre-pandemic,hidden,0,Table 1
+HCC,count:Mode_of_surveillance_detection,AFP alone,Pandemic,hidden,0,Table 1
+HCC,count:Mode_of_surveillance_detection,CT/MRI,Pre-pandemic,hidden,0,Table 1
+HCC,count:Mode_of_surveillance_detection,CT/MRI,Pandemic,hidden,0,Table 1
 HCC,count:Type_of_incidental_finding,Primary care-routine,Pre-pandemic,19,0,Table 1
 HCC,count:Type_of_incidental_finding,Primary care-routine,Pandemic,11,0,Table 1
-HCC,count:Type_of_incidental_finding,Secondary care-routine,Pre-pandemic,13,0,Table 1
-HCC,count:Type_of_incidental_finding,Secondary care-routine,Pandemic,9,0,Table 1
-HCC,count:Type_of_incidental_finding,Primary care-acute,Pre-pandemic,4,0,Table 1
-HCC,count:Type_of_incidental_finding,Primary care-acute,Pandemic,1,0,Table 1
+HCC,count:Type_of_incidental_finding,Secondary care-routine,Pre-pandemic,hidden,0,Table 1
+HCC,count:Type_of_incidental_finding,Secondary care-routine,Pandemic,hidden,0,Table 1
+HCC,count:Type_of_incidental_finding,Primary care-acute,Pre-pandemic,hidden,0,Table 1
+HCC,count:Type_of_incidental_finding,Primary care-acute,Pandemic,hidden,0,Table 1
 HCC,count:Type_of_incidental_finding,Secondary care-acute,Pre-pandemic,44,0,Table 1
 HCC,count:Type_of_incidental_finding,Secondary care-acute,Pandemic,19,0,Table 1
 HCC,median_wait,,Pre-pandemic,2.3,0.05,Results text
@@ -108,17 +108,17 @@ HCC,median:Months_from_last_surveillance,,Pandemic,8.1,0.05,Results text
 ICC,n,,Pre-pandemic,76,0,Table 2
 ICC,n,,Pandemic,64,0,Table 2
 ICC,count:Mode_Presentation,Surveillance,Pre-pandemic,6,0,Table 2
-ICC,count:Mode_Presentation,Surveillance,Pandemic,1,0,Table 2
+ICC,count:Mode_Presentation,Surveillance,Pandemic,hidden,0,Table 2
 ICC,count:Mode_Presentation,Incidental,Pre-pandemic,12,0,Table 2
-ICC,count:Mode_Presentation,Incidental,Pandemic,13,0,Table 2
+ICC,count:Mode_Presentation,Incidental,Pandemic,hidden,0,Table 2
 ICC,count:Mode_Presentation,Symptomatic,Pre-pandemic,58,0,Table 2
 ICC,count:Mode_Presentation,Symptomatic,Pandemic,50,0,Table 2
-ICC,count:ICC_TNM_Stage,I,Pre-pandemic,2,0,Table 2
+ICC,count:ICC_TNM_Stage,I,Pre-pandemic,hidden,0,Table 2
 ICC,count:ICC_TNM_Stage,I,Pandemic,0,0,Table 2
 ICC,count:ICC_TNM_Stage,II,Pre-pandemic,19,0,Table 2
-ICC,count:ICC_TNM_Stage,II,Pandemic,3,0,Table 2
-ICC,count:ICC_TNM_Stage,III,Pre-pandemic,12,0,Table 2
-ICC,count:ICC_TNM_Stage,III,Pandemic,8,0,Table 2
+ICC,count:ICC_TNM_Stage,II,Pandemic,hidden,0,Table 2
+ICC,count:ICC_TNM_Stage,III,Pre-pandemic,hidden,0,Table 2
+ICC,count:ICC_TNM_Stage,III,Pandemic,hidden,0,Table 2
 ICC,count:ICC_TNM_Stage,IV,Pre-pandemic,42,0,Table 2
 ICC,count:ICC_TNM_Stage,IV,Pandemic,53,0,Table 2
 ICC,count:Gender,M,Pre-pandemic,46,0,Table 2
@@ -132,25 +132,25 @@ ICC,count:PS,1,Pandemic,31,0,Table 2
 ICC,count:PS,2,Pre-pandemic,19,0,Table 2
 ICC,count:PS,2,Pandemic,12,0,Table 2
 ICC,count:PS,3,Pre-pandemic,7,0,Table 2
-ICC,count:PS,3,Pandemic,7,0,Table 2
+ICC,count:PS,3,Pandemic,hidden,0,Table 2
 ICC,count:PS,4,Pre-pandemic,0,0,Table 2
-ICC,count:PS,4,Pandemic,1,0,Table 2
+ICC,count:PS,4,Pandemic,hidden,0,Table 2
 ICC,median:Age,,Pre-pandemic,71,0.05,Table 2
 ICC,median:Age,,Pandemic,72,0.05,Table 2
 ICC,median:Size,,Pre-pandemic,50,0.05,Table 2
 ICC,median:Size,,Pandemic,42,0.05,Table 2
-ICC,count:Treatment_grps,OLTx,Pre-pandemic,1,0,Table 2
+ICC,count:Treatment_grps,OLTx,Pre-pandemic,hidden,0,Table 2
 ICC,count:Treatment_grps,OLTx,Pandemic,0,0,Table 2
 ICC,count:Treatment_grps,Resection,Pre-pandemic,14,0,Table 2
 ICC,count:Treatment_grps,Resection,Pandemic,10,0,Table 2
-ICC,count:Treatment_grps,Ablation,Pre-pandemic,1,0,Table 2
+ICC,count:Treatment_grps,Ablation,Pre-pandemic,hidden,0,Table 2
 ICC,count:Treatment_grps,Ablation,Pandemic,0,0,Table 2
 ICC,count:Treatment_grps,TACE,Pre-pandemic,0,0,Table 2
-ICC,count:Treatment_grps,TACE,Pandemic,2,0,Table 2
-ICC,count:Treatment_grps,SIRT,Pre-pandemic,3,0,Table 2
+ICC,count:Treatment_grps,TACE,Pandemic,hidden,0,Table 2
+ICC,count:Treatment_grps,SIRT,Pre-pandemic,hidden,0,Table 2
 ICC,count:Treatment_grps,SIRT,Pandemic,0,0,Table 2
-ICC,count:Treatment_grps,Medical,Pre-pandemic,20,0,Table 2
-ICC,count:Treatment_grps,Medical,Pandemic,14,0,Table 2
+ICC,count:Treatment_grps,Medical,Pre-pandemic,hidden,0,Table 2
+ICC,count:Treatment_grps,Medical,Pandemic,hidden,0,Table 2
 ICC,count:Treatment_grps,Supportive care,Pre-pandemic,37,0,Table 2
 ICC,count:Treatment_grps,Supportive care,Pandemic,36,0,Table 2
 ICC,median_wait,,Pre-pandemic,1.6,0.05,Results text

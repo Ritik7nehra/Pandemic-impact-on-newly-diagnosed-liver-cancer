@@ -18,8 +18,8 @@ M02,ICC,Pre-pandemic,75.0,64.2232,83.3711,57.0,76.0,,,False
 M02,ICC,Pandemic,78.125,66.5672,86.4977,50.0,64.0,,,False
 M02,ICC,Change,3.125,-11.1459,16.772,,,,,False
 M03,All PLC,Pre-pandemic,26.6917,21.7353,32.3118,71.0,266.0,,,False
-M03,All PLC,Pandemic,17.9348,13.0652,24.1159,33.0,184.0,,,False
-M03,All PLC,Change,-8.7569,-16.1933,-0.834,,,,,False
+M03,All PLC,Pandemic,,,,,184.0,,,True
+M03,All PLC,Change,,,,,,,,True
 M03,HCC,Pre-pandemic,33.6842,27.3463,40.6688,64.0,190.0,,,False
 M03,HCC,Pandemic,26.6667,19.5685,35.2124,32.0,120.0,,,False
 M03,HCC,Change,-7.0175,-16.9759,3.622,,,,,False
@@ -27,8 +27,8 @@ M03,ICC,Pre-pandemic,9.2105,4.5334,17.8127,7.0,76.0,,,False
 M03,ICC,Pandemic,,,,,64.0,,,True
 M03,ICC,Change,,,,,,,,True
 M04,All PLC,Pre-pandemic,34.5865,29.1265,40.4853,92.0,266.0,,,False
-M04,All PLC,Pandemic,28.8043,22.7473,35.7283,53.0,184.0,,,False
-M04,All PLC,Change,-5.7821,-14.237,3.0357,,,,,False
+M04,All PLC,Pandemic,,,,,184.0,,,True
+M04,All PLC,Change,,,,,,,,True
 M04,HCC,Pre-pandemic,42.1053,35.3095,49.2139,80.0,190.0,,,False
 M04,HCC,Pandemic,33.3333,25.5317,42.1689,40.0,120.0,,,False
 M04,HCC,Change,-8.7719,-19.3264,2.3748,,,,,False

@@ -4,6 +4,8 @@ A clinical outcomes and service-impact analytics project. It asks how referrals,
 
 It takes a published dataset from question to cohort definition, data checks, analysis and stakeholder reporting. It is descriptive: it does not show that the pandemic caused any change, and it is not for clinical decisions.
 
+**Live page:** [the static dashboard on Hugging Face](https://huggingface.co/spaces/Ritik7nehra/liver-cancer-pandemic-dashboard) (aggregates only, no filters).
+
 ## What the data shows
 
 | Finding | Before → during | Difference (95% CI) | Metric |
@@ -254,7 +256,7 @@ python -m plc.synthetic
 PLC_DATA_PATH=build/synthetic.csv streamlit run app.py
 ```
 
-In PowerShell, set `$env:PLC_DATA_PATH="build/synthetic.csv"` first, then run Streamlit. The fabricated records say nothing about patients. No screenshots are included in the repository.
+In PowerShell, set `$env:PLC_DATA_PATH="build/synthetic.csv"` first, then run Streamlit. The fabricated records say nothing about patients.
 
 ## Optional AI-drafted narrative
 
@@ -285,7 +287,7 @@ The dashboard, exports and static page show aggregates, hide counts of 1-4 and w
 | Item | Status |
 |------|--------|
 | Tests, lint, data and report builds | Run locally on macOS with Python 3.11 |
-| CI workflow | The main, dbt and R jobs passed on GitHub with the BI and cloud files (checked 31 December 2026); later changes have not run there |
+| CI workflow | The main, dbt and R jobs passed on GitHub on 31 December 2026 (commit `9485102`) |
 | R cross-check | Passed locally and in GitHub Actions, in the `rocker/r-ver:4.6.2` container (R 4.6.2, survival 3.8.12) |
 | Logistic models | Internally validated only; **not tested on other patients** |
 | Reminder trial | **Hypothetical**: not run; its analysis uses simulated data |
@@ -294,7 +296,7 @@ The dashboard, exports and static page show aggregates, hide counts of 1-4 and w
 | Excel workbook | Opened in Excel 16.118.1 on macOS: 134 reconciliation rows, 0 mismatches; its Power Query script ran only on rows written into it, so file import and refresh are **untested** |
 | dbt build and comparison with Python | Run locally on macOS with Python 3.11, dbt-core 1.12.8, DuckDB 2.0.1 |
 | Dashboard | Run locally; screenshots taken 31 December 2026 |
-| Public deployment | **Not done** |
+| Public deployment | The static page is [on Hugging Face](https://huggingface.co/spaces/Ritik7nehra/liver-cancer-pandemic-dashboard) (checked 31 December 2026); the interactive dashboard is **not deployed** |
 | Live Claude API call | **Not done**: one attempt on 31 December 2026 was rejected for lack of API credit |
 | Tableau | The packaged workbook was opened and checked in Tableau Desktop Public Edition 2026.3.3 on macOS; **not published** |
 | Power BI | Files and measures written; **untested** |
@@ -303,7 +305,9 @@ The dashboard, exports and static page show aggregates, hide counts of 1-4 and w
 
 ## Deploying
 
-To use [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app), choose this repository, the branch you want and `app.py`, with Python 3.11. A public app has no login, so decide first whether these aggregates should be public. Leave `PLC_ALLOW_ROW_LEVEL` unset.
+[`static_dashboard.html`](static_dashboard.html) is hosted as a free [Hugging Face static Space](https://huggingface.co/spaces/Ritik7nehra/liver-cancer-pandemic-dashboard). The Space holds a short page that loads the file from this repository at one fixed commit, so update that commit ID there after rebuilding the file.
+
+The interactive dashboard is not deployed. On Hugging Face it would need a Docker Space, which required a paid plan on 31 December 2026. To use [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app), choose this repository, the branch you want and `app.py`, with Python 3.11. A public app has no login, so decide first whether these aggregates should be public. Leave `PLC_ALLOW_ROW_LEVEL` unset.
 
 ## Limitations
 

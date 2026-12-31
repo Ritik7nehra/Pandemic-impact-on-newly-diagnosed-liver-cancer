@@ -32,7 +32,7 @@ Open licensing does not remove re-identification risk: 334 of 450 rows are uniqu
 ## What these controls do not do
 
 - Suppression is not formal statistical disclosure control. Comparing different filter selections could still reveal a small group.
-- A hosted copy of the dashboard has no login.
+- A hosted copy has no login. The static page [on Hugging Face](https://huggingface.co/spaces/Ritik7nehra/liver-cancer-pandemic-dashboard) is public; it holds aggregates only.
 - The data quality tab shows how many records each check flags, which can be 2 or 4. These count data problems, not a patient group.
 - The raw and prepared CSVs are in the public repository and its history.
 

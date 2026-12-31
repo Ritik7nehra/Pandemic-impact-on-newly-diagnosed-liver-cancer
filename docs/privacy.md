@@ -28,6 +28,7 @@ Open licensing does not remove re-identification risk: 334 of 450 rows are uniqu
 | Tableau, Power BI and BigQuery files are built only from the suppressed aggregate files; the cloud project has no path to the study file | `plc/bi.py`, `bi/bigquery/`, `tests/test_bi.py` |
 | Writing the Tableau extract sends no usage data to Tableau | `plc/tableau.py` |
 | The statistics report hides counts of 1-4 in its risk groups | `plc/models.py`, `tests/test_models.py` |
+| The paper's small counts are not repeated, and the comparison with the paper is checked together with the charts and reports | `reference/published_values.csv`, `plc/publication.py`, `tests/test_dashboard.py`, `tests/test_study_data.py` |
 | The row-level SQLite file is written to `build/`, which Git ignores | `plc/mart.py`, `.gitignore` |
 | Streamlit usage statistics are turned off | `.streamlit/config.toml` |
 | The dbt database (record-level and unsuppressed) is written to `dbt/target/`, which Git ignores | `dbt/profiles.yml`, `.gitignore` |
@@ -37,11 +38,11 @@ Open licensing does not remove re-identification risk: 334 of 450 rows are uniqu
 
 - Suppression is not formal statistical disclosure control. Comparing different filter selections could still reveal a small group.
 - A survival curve steps down month by month, so the number who died or were lost to follow-up in one month can be worked out and can be small.
-- `reports/publication_reconciliation.csv` repeats counts from the published paper's tables, some of them under 5.
+- Counts of 1 to 4 in the paper's tables, and those that would let one be worked out, are marked `hidden` in `reference/published_values.csv` and in the comparison report. The paper still prints them, the CSVs here still contain them, and earlier commits still hold them.
 - How many records are missing a field is reported as data quality, and is not hidden, so some of those counts, a few under 5, can be worked out from the charts and reports together. Cells for missing values are therefore never relied on to hide another count.
-- Until 31 December 2026, a few small ICC counts could be worked out by combining published figures, or in the app by comparing a chart of all patients with the same chart filtered to HCC. The current files and code close this; earlier commits still hold the old ones, and history has not been rewritten.
+- Until 31 December 2026, a few small counts could be worked out by combining published figures (including the comparison with the paper), or in the app by comparing a chart of all patients with the same chart filtered to HCC. The current files and code close this; earlier commits still hold the old ones, and history has not been rewritten.
 - A hosted copy has no login. The static page [on Hugging Face](https://huggingface.co/spaces/Ritik7nehra/liver-cancer-pandemic-dashboard) is public; it holds aggregates only.
-- The data quality tab shows how many records each check flags, which can be 2 or 4. These count data problems, not a patient group.
+- The data quality tab shows how many records each check flags, which can be 2 or 4. These count data problems, not a patient group. Setting the paper's counts beside the charts can split one such count by category.
 - The raw and prepared CSVs are in the public repository and its history.
 
 ## The AI option

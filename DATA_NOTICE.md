@@ -12,7 +12,7 @@
 - Category numbers are replaced by labels (`reference/codebook.csv`), both blank markers (`-99` and `#NULL!`) by `NA`, and the record-number column and empty padding rows are left out. The deposit has no codebook; the labels agree with the paper's counts except for `Date_incident_surveillance_scan` and `Prev_known_cirrhosis`, which the paper does not report.
 - `covid_liver_clean.csv` adds derived fields to it (see `data_dictionary.csv`). No rows are removed and no values are imputed.
 - `reports/`, `analysis_summary.md`, `static_dashboard.html`, `excel/liver_outcomes.xlsx`, `bi/data/`, `bi/tableau/` and `docs/screenshots/` hold aggregates computed from it, including the model coefficients in `reports/r_crosscheck.csv` and `reports/statistics.md`.
-- `reference/published_values.csv` transcribes summary figures from the study for comparison.
+- `reference/published_values.csv` transcribes summary figures from the study for comparison. Counts of 1 to 4, and those that would give one away, are left out.
 
 ## What the authors state
 

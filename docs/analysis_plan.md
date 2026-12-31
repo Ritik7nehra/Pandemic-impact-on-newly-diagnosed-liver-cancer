@@ -58,7 +58,7 @@ Measures such as HEDIS or STAR ratings apply to US health-plan populations and h
 
 ## Comparison with the published study
 
-`reports/publication_reconciliation.csv` compares 170 values from the paper's tables and text with values computed here: **161 match and 9 differ**.
+`reports/publication_reconciliation.csv` compares values from the paper's tables and text with values computed here. Of 170, **123 match and 9 differ**. The other 38 are counts of 1 to 4, or counts that would let one be worked out, and are marked `hidden` in the report and in `reference/published_values.csv`. All 38 matched when last compared, on 31 December 2026, before they were removed.
 
 | Differences | Explanation |
 |-------------|-------------|

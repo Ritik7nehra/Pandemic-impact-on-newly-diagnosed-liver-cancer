@@ -1,0 +1,4 @@
+# Only needed to run the cloud build in BigQuery (bi/bigquery). Install with requirements-dbt.txt
+# in its own environment.
+-r requirements-dbt.txt
+dbt-bigquery==1.12.5

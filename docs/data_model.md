@@ -83,6 +83,16 @@ flowchart LR
 | `dim_metric.csv` | One row per metric | `metric_id` |
 | `dim_cohort.csv` | One row per cohort | `cohort` |
 
-In Power BI or Tableau, relate `fact_metric` to each dimension on its key. Keep `Change` rows out of charts that compare the two windows, and never sum `value` across metrics: the units differ.
+Keep `Change` rows out of charts that compare the two windows, and never sum `value` across metrics: the units differ.
 
-**No Power BI or Tableau file is included, and neither tool has been used to open these CSVs.**
+`python -m plc.bi` turns these into a star schema in `bi/data/`, which the Power BI notes and the BigQuery project both use. `Change` rows get their own fact, so comparisons of different kinds are not mixed with cohort values.
+
+| Table | Grain | Key |
+|-------|-------|-----|
+| `fact_value` | One value per metric, population and cohort | `metric_id`, `population`, `cohort` |
+| `fact_change` | One comparison per metric and population | `metric_id`, `population` |
+| `dim_metric` | One row per metric | `metric_id` |
+| `dim_population` | All primary liver cancer, HCC, ICC | `population` |
+| `dim_cohort` | One row per cohort | `cohort` |
+
+Tableau uses one wide table of the cohort values, `bi/tableau/metrics.csv`. See [bi/README.md](../bi/README.md) for what has been run.

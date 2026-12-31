@@ -91,6 +91,9 @@ Install `requirements-dev.txt` first for tests and lint.
 | Compare those R results with Python | `python -m plc.crosscheck` |
 | Rebuild the statistics report | `python -m plc.models` |
 | Rebuild the Excel workbook (needs `requirements-dev.txt`) | `python -m plc.excel` |
+| Rebuild the BI data files and made-up cloud seeds | `python -m plc.bi` |
+| Rebuild the Tableau workbook (needs `requirements-tableau.txt`) | `python -m plc.bi --package` |
+| Build the cloud models locally (needs `requirements-bigquery.txt` or `requirements-dbt.txt`) | `cd bi/bigquery && dbt build --profiles-dir .` |
 | Write the narrative (no AI) | `python -m plc.narrative` |
 | Compare the data with the authors' spreadsheet (download it first) | `python -m plc.source path/to/published.xlsx` |
 | Run tests | `python -m pytest` |
@@ -154,6 +157,10 @@ Install `requirements-dev.txt` first for tests and lint.
 
 [excel/](excel/README.md) holds a workbook built by `python -m plc.excel`: aggregate study figures with XLOOKUP, a reconciliation of Excel formulas against the Python values, and a PivotTable of made-up records. No patient rows are in it.
 
+## BI tools and cloud
+
+[bi/](bi/README.md) holds the same aggregate figures for Tableau (a packaged workbook), Power BI (a star schema and DAX measures, **untested**) and BigQuery (a dbt project that loads aggregates and made-up claims only). All are keyed on the metric IDs and built by script from the suppressed report files.
+
 ## Claims and quality measure simulation
 
 **Simulated, synthetic data, no access to CMS systems.** The study holds no claims, so [claims_sim/](claims_sim/README.md) uses fabricated ones: a simplified claim journey, a ledger reconciliation and a public CMS liver cancer screening measure (MIPS Quality ID 401) in SQL, with test cases and analyst documents. It never reads the study files.
@@ -199,7 +206,7 @@ The dashboard, exports and static page show aggregates, hide counts of 1-4 and w
 | Item | Status |
 |------|--------|
 | Tests, lint, data and report builds | Run locally on macOS with Python 3.11 |
-| CI workflow | The main, dbt and R jobs passed on GitHub with the statistics changes (checked 31 December 2026); the control chart was added after that run |
+| CI workflow | The main, dbt and R jobs passed on GitHub with the control chart (checked 31 December 2026); the BI and cloud files were added after that run |
 | R cross-check | Passed locally and in GitHub Actions, in the `rocker/r-ver:4.6.2` container (R 4.6.2, survival 3.8.12) |
 | Logistic models | Internally validated only; **not tested on other patients** |
 | Reminder trial | **Hypothetical**: not run; its analysis uses simulated data |
@@ -210,7 +217,9 @@ The dashboard, exports and static page show aggregates, hide counts of 1-4 and w
 | Dashboard | Run locally |
 | Public deployment | **Not done** |
 | Live Claude API call | **Not done** |
-| Power BI or Tableau | **Not used**; only CSV files are provided |
+| Tableau | The packaged workbook was opened and checked in Tableau Desktop Public Edition 2026.3.3 on macOS; **not published** |
+| Power BI | Files and measures written; **untested** |
+| BigQuery | The dbt project builds and matches Python on DuckDB; **not yet run in BigQuery** |
 | Repository CSV against the published spreadsheet | Matched on 30 December 2026: 450 records, 27 columns, no differing cells |
 
 ## Deploying
@@ -236,6 +245,7 @@ One centre, one baseline year, referred patients only, retrospective (pre-pandem
 - [Privacy](docs/privacy.md)
 - [Claims and quality measure simulation](claims_sim/README.md)
 - [Excel workbook](excel/README.md)
+- [BI tools and cloud](bi/README.md)
 - [Change request, fictional training example](docs/change_request_training_example.md)
 
 ## Data source and licence

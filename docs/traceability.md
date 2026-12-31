@@ -22,9 +22,11 @@
 | REQ-16 Source file check | `plc/source.py`, `reference/codebook.csv` | `test_matching_files_pass`, `test_a_changed_cell_is_counted_in_its_column`, `test_source_command_prints_counts_not_values`, `test_codebook_covers_every_label_in_the_repository_file` |
 | REQ-17 dbt models | `dbt/` | `test_derived_rows_match_python`, `test_check_counts_match_python`, `test_metrics_match_python`, `test_columns_and_cohorts_match_the_python_contract`, `test_codebook_covers_exactly_the_allowed_values`, `test_a_failed_error_check_stops_the_build`, `test_lineage_diagram_matches_the_project` |
 | REQ-18 Claims and measure simulation | `claims_sim/` | `test_scenario`, `test_specification_sample_calculation`, `test_sql_matches_a_python_version_of_the_measure`, `test_ledger_reconciles_and_notices_a_lost_or_altered_posting`, `test_the_simulation_never_touches_the_study_data` |
+| REQ-19 Excel workbook | `plc/excel.py`, `excel/` | `test_committed_workbook_matches_the_script`, `test_the_builder_never_reads_the_study_file`, `test_hidden_values_stay_hidden`, `test_study_changes_agree_within_their_tolerance`, `test_workbook_carries_no_local_paths_or_personal_details` |
 
 ## Gaps
 
+- Excel formulas (REQ-19) were calculated in Excel by hand on 30 December 2026; no automated test calculates them. The Power Query script ran in Excel only on rows written into it; file import and refresh are untested.
 - The simulation (REQ-18) runs on fabricated records only. Its rules have not been compared with any real claim system, and the measure has not been validated against a certified engine.
 - The dbt tests (REQ-17) are skipped unless dbt is installed. In CI only the `dbt` job runs them.
 - M15, M23-M26 are checked only for being computed and, where published, by reconciliation. They have no dedicated hand-worked test.

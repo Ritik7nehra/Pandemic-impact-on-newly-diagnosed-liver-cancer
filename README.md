@@ -80,6 +80,7 @@ Install `requirements-dev.txt` first for tests and lint.
 | Build the SQL mart and run the queries | `python -m plc.mart --run-queries` |
 | Build and test the dbt models ([needs its own environment](docs/data_model.md#dbt-models-on-duckdb)) | `cd dbt && dbt build` |
 | Make fabricated records | `python -m plc.synthetic` |
+| Run the claims and quality measure simulation | `python -m claims_sim` |
 | Write the narrative (no AI) | `python -m plc.narrative` |
 | Compare the data with the authors' spreadsheet (download it first) | `python -m plc.source path/to/published.xlsx` |
 | Run tests | `python -m pytest` |
@@ -125,6 +126,10 @@ Install `requirements-dev.txt` first for tests and lint.
 - Headline results compared with the published study.
 - Requirements linked to tests ([docs/traceability.md](docs/traceability.md), which also lists the gaps).
 
+## Claims and quality measure simulation
+
+**Simulated, synthetic data, no access to CMS systems.** The study holds no claims, so [claims_sim/](claims_sim/README.md) uses fabricated ones: a simplified claim journey, a ledger reconciliation and a public CMS liver cancer screening measure (MIPS Quality ID 401) in SQL, with test cases and analyst documents. It never reads the study files.
+
 ## Demonstration without study data
 
 ```bash
@@ -166,7 +171,8 @@ The dashboard, exports and static page show aggregates, hide counts of 1-4 and w
 | Item | Status |
 |------|--------|
 | Tests, lint, data and report builds | Run locally on macOS with Python 3.11 |
-| CI workflow | The main job passed on GitHub on 30 December 2026; the dbt job has **not run there yet** |
+| CI workflow | The main and dbt jobs passed on GitHub on 30 December 2026; the simulation step added since has **not run there yet** |
+| Claims and measure simulation | Run locally; every record is fabricated and nothing was tested against a CMS system |
 | dbt build and comparison with Python | Run locally on macOS with Python 3.11, dbt-core 1.12.8, DuckDB 2.0.1 |
 | Dashboard | Run locally |
 | Public deployment | **Not done** |
@@ -192,6 +198,7 @@ One centre, one baseline year, referred patients only, retrospective (pre-pandem
 - [Data lineage](docs/lineage.md)
 - [Data models](docs/data_model.md)
 - [Privacy](docs/privacy.md)
+- [Claims and quality measure simulation](claims_sim/README.md)
 - [Change request, fictional training example](docs/change_request_training_example.md)
 
 ## Data source and licence

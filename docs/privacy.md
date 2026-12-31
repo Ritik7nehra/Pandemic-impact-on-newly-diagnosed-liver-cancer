@@ -17,6 +17,7 @@ Open licensing does not remove re-identification risk: 334 of 450 rows are uniqu
 | Filtered selections under 20 records show nothing | `app.py` |
 | The static HTML page embeds aggregates only | `generate_static_dashboard.py` |
 | Tests and AI demonstrations use fabricated records | `plc/synthetic.py` |
+| The claims simulation uses only fabricated records and never reads the study files | `claims_sim/`, `tests/test_claims_sim.py` |
 | The row-level SQLite file is written to `build/`, which Git ignores | `plc/mart.py`, `.gitignore` |
 | Streamlit usage statistics are turned off | `.streamlit/config.toml` |
 | The dbt database (record-level and unsuppressed) is written to `dbt/target/`, which Git ignores | `dbt/profiles.yml`, `.gitignore` |

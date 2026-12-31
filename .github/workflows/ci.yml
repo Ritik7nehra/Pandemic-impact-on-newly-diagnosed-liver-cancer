@@ -28,6 +28,8 @@ jobs:
           diff build/dictionary.csv data_dictionary.csv
       - name: Committed reports are up to date
         run: python run_analysis.py --check
+      - name: Simulation documents are up to date
+        run: python -m claims_sim --check
       - name: Tests
         run: python -m pytest -q
 

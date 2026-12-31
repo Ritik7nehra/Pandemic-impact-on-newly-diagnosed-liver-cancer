@@ -1,0 +1,21 @@
+# local: a DuckDB file, no account needed. bigquery: your own project, signed in with Google
+# application default credentials. No key or secret belongs in this file.
+plc_bi:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('PLC_BI_DATABASE', '../../build/plc_bi.duckdb') }}"
+      threads: 4
+      settings:
+        autoinstall_known_extensions: false
+        autoload_known_extensions: false
+    bigquery:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('PLC_BQ_PROJECT', 'set-PLC_BQ_PROJECT') }}"
+      dataset: "{{ env_var('PLC_BQ_DATASET', 'plc_liver') }}"
+      location: US
+      threads: 4
+      job_execution_timeout_seconds: 300
+      maximum_bytes_billed: 100000000 # a guard; these tables are far smaller

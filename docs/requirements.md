@@ -81,6 +81,7 @@ Metrics M01 to M26 are defined once in [`plc/metrics.py`](../plc/metrics.py). Th
 | REQ-21 | Model symptomatic presentation and 9-month death with internal validation, for description only |
 | REQ-22 | State what the group sizes could detect, and design a hypothetical reminder trial analysed on simulated data |
 | REQ-23 | Show whether monthly referrals left their usual variation, and set out how surveillance could be improved |
+| REQ-24 | Offer the same figures, keyed on metric ID, to Tableau, Power BI and a cloud warehouse, from aggregates and made-up records only |
 
 [traceability.md](traceability.md) links each requirement to code and tests.
 

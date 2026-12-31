@@ -21,6 +21,8 @@ Open licensing does not remove re-identification risk: 334 of 450 rows are uniqu
 | The Excel workbook is built from the suppressed aggregate files and made-up records, and carries no local paths or personal metadata | `plc/excel.py`, `tests/test_excel.py` |
 | The R check reads the source file and writes aggregates and model coefficients only; its container has no network access and mounts the repository read-only | `r/crosscheck.R`, `.github/workflows/ci.yml` |
 | The control chart uses total referrals only and is not drawn if any month has 1-4 | `plc/spc.py`, `tests/test_spc.py` |
+| Tableau, Power BI and BigQuery files are built only from the suppressed aggregate files; the cloud project has no path to the study file | `plc/bi.py`, `bi/bigquery/`, `tests/test_bi.py` |
+| Writing the Tableau extract sends no usage data to Tableau | `plc/tableau.py` |
 | The statistics report hides counts of 1-4 in its risk groups | `plc/models.py`, `tests/test_models.py` |
 | The row-level SQLite file is written to `build/`, which Git ignores | `plc/mart.py`, `.gitignore` |
 | Streamlit usage statistics are turned off | `.streamlit/config.toml` |

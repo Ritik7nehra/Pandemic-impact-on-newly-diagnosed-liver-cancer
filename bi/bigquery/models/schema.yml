@@ -1,0 +1,48 @@
+seeds:
+  - name: dim_metric
+    columns:
+      - name: metric_id
+        data_tests: [not_null, unique]
+  - name: dim_population
+    columns:
+      - name: population
+        data_tests: [not_null, unique]
+  - name: dim_cohort
+    columns:
+      - name: cohort
+        data_tests: [not_null, unique]
+  - name: fact_value
+    columns:
+      - name: metric_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_metric'), field: metric_id}
+      - name: population
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_population'), field: population}
+      - name: cohort
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_cohort'), field: cohort}
+  - name: fact_change
+    columns:
+      - name: metric_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_metric'), field: metric_id}
+      - name: population
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_population'), field: population}
+
+models:
+  - name: sim_measure_patient
+    columns:
+      - name: BENE_ID
+        data_tests: [not_null, unique]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['met', 'exception', 'not_met', 'not_reported']}

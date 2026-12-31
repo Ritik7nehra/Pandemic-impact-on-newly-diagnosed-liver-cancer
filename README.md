@@ -85,6 +85,7 @@ Install `requirements-dev.txt` first for tests and lint.
 | Build the SQL mart and run the queries | `python -m plc.mart --run-queries` |
 | Build and test the dbt models ([needs its own environment](docs/data_model.md#dbt-models-on-duckdb)) | `cd dbt && dbt build` |
 | Make fabricated records | `python -m plc.synthetic` |
+| Rewrite the control chart results | `python -m plc.spc` |
 | Run the claims and quality measure simulation | `python -m claims_sim` |
 | Recompute the results in R (needs Docker) | `docker run --rm --network none -v "$PWD:/work:ro" -v "$PWD/reports:/out" -w /work rocker/r-ver:4.6.2 Rscript r/crosscheck.R /out/r_crosscheck.csv` |
 | Compare those R results with Python | `python -m plc.crosscheck` |
@@ -124,6 +125,7 @@ Install `requirements-dev.txt` first for tests and lint.
 | Did first treatment or waiting time change? | Treatment and survival tab, M12-M14 |
 | Did survival differ once follow-up is accounted for? | Treatment and survival tab, M16-M22 |
 | Did surveillance adherence change? | Surveillance tab, M15 |
+| Was the monthly fall in referrals more than ordinary variation? | Quality improvement tab, M01 |
 | Which fields limit the conclusions? | Data quality and export tab |
 
 ## How results are checked
@@ -143,6 +145,10 @@ Install `requirements-dev.txt` first for tests and lint.
 - **R cross-check.** [r/crosscheck.R](r/crosscheck.R) recomputes the Kaplan-Meier, log-rank, Cox and logistic results from the source file, and all 99 compared values agree within the stated tolerances. Its proportional-hazards tests found no evidence of a departure, which is not proof of none.
 - **Two logistic models** (symptomatic presentation; death within 9 months in HCC), with bootstrap-corrected discrimination and calibration. They describe this one audit and are **not for clinical use**.
 - **Detectable differences** for these group sizes, and a [protocol for a hypothetical reminder trial](docs/experiment_protocol.md) analysed on **simulated data**.
+
+## Quality improvement
+
+[docs/quality_improvement.md](docs/quality_improvement.md) holds a control chart of monthly referrals, with limits from the pre-pandemic year and tested special-cause rules: referrals sat below the centre line for 11 months in a row from March 2020. The limits are provisional and season cannot be separated. The same page has a draft surveillance driver diagram and a **fictional** improvement cycle. No improvement work was carried out.
 
 ## Excel workbook
 
@@ -193,10 +199,11 @@ The dashboard, exports and static page show aggregates, hide counts of 1-4 and w
 | Item | Status |
 |------|--------|
 | Tests, lint, data and report builds | Run locally on macOS with Python 3.11 |
-| CI workflow | The main and dbt jobs passed on GitHub on 30 December 2026, including the simulation step; the Excel tests, the statistics check and the R job were added after that run |
-| R cross-check | Run locally in the `rocker/r-ver:4.6.2` container (R 4.6.2, survival 3.8.12); **not yet run in GitHub Actions** |
+| CI workflow | The main, dbt and R jobs passed on GitHub with the statistics changes (checked 31 December 2026); the control chart was added after that run |
+| R cross-check | Passed locally and in GitHub Actions, in the `rocker/r-ver:4.6.2` container (R 4.6.2, survival 3.8.12) |
 | Logistic models | Internally validated only; **not tested on other patients** |
 | Reminder trial | **Hypothetical**: not run; its analysis uses simulated data |
+| Quality improvement | Control chart computed and tested; driver diagram is a draft and the improvement cycle is **fictional** |
 | Claims and measure simulation | Run locally; every record is fabricated and nothing was tested against a CMS system |
 | Excel workbook | Opened in Excel 16.118.1 on macOS: 134 reconciliation rows, 0 mismatches; its Power Query script ran only on rows written into it, so file import and refresh are **untested** |
 | dbt build and comparison with Python | Run locally on macOS with Python 3.11, dbt-core 1.12.8, DuckDB 2.0.1 |
@@ -222,6 +229,7 @@ One centre, one baseline year, referred patients only, retrospective (pre-pandem
 - [Methods, bias and published-value comparison](docs/analysis_plan.md)
 - [Statistics, models and study design](reports/statistics.md)
 - [Hypothetical trial protocol](docs/experiment_protocol.md)
+- [Quality improvement: control chart, driver diagram, improvement cycle](docs/quality_improvement.md)
 - [Traceability](docs/traceability.md)
 - [Data lineage](docs/lineage.md)
 - [Data models](docs/data_model.md)

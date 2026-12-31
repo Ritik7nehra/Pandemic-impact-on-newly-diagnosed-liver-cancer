@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from plc import charts, config, metrics, privacy, quality, report, transform
+from plc import charts, config, metrics, privacy, quality, report, spc, transform
 
 DATA_OVERRIDE = os.environ.get("PLC_DATA_PATH")
 ALLOW_ROW_LEVEL = os.environ.get("PLC_ALLOW_ROW_LEVEL") == "1"
@@ -226,6 +226,22 @@ def render_surveillance(df: pd.DataFrame, table: pd.DataFrame) -> None:
     metric_table(table, ("M15",))
 
 
+def render_improvement(full: pd.DataFrame) -> None:
+    st.caption("This tab uses all referrals and ignores the sidebar filters: splitting by month and subgroup gives counts too small to show.")
+    counts = spc.monthly_counts(full)
+    if not spc.can_show(counts):
+        st.info(f"Not shown: at least one month has 1-{config.SMALL_CELL - 1} referrals.")
+        return
+    plot(charts.control_chart(counts))
+    st.caption(
+        "c-chart with limits from the 12 pre-pandemic months, held fixed. 12 points give provisional limits, and season cannot be "
+        "separated from the change. A signal is not a cause. [M01]"
+    )
+    found = spc.signals(counts, spc.c_chart(counts.iloc[: spc.BASELINE]))
+    st.markdown("**Signals**\n\n" + ("\n".join(f"- {spc.describe(s, counts)}" for s in found) or "- None."))
+    st.caption("The rules, a surveillance driver diagram and a fictional improvement cycle are in `docs/quality_improvement.md`.")
+
+
 def render_quality(df: pd.DataFrame, table: pd.DataFrame) -> None:
     checks, missing = quality_report(DATA_OVERRIDE)
     st.subheader("Can the data be trusted?")
@@ -257,7 +273,7 @@ def main() -> None:
         st.warning(f"Fewer than {config.MIN_GROUP} records match. Widen the filters to see results.")
         return
     table = safe_metrics(selected)
-    tabs = st.tabs(["Overview", "Pandemic impact", "Clinical profile", "Treatment and survival", "Surveillance", "Data quality and export"])
+    tabs = st.tabs(["Overview", "Pandemic impact", "Clinical profile", "Treatment and survival", "Surveillance", "Quality improvement", "Data quality and export"])
     with tabs[0]:
         render_overview(selected, full)
     with tabs[1]:
@@ -269,6 +285,8 @@ def main() -> None:
     with tabs[4]:
         render_surveillance(selected, table)
     with tabs[5]:
+        render_improvement(full)
+    with tabs[6]:
         render_quality(selected, table)
 
 

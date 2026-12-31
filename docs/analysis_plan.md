@@ -16,6 +16,7 @@ The study had already been published when this was written, so these methods are
 | Mean survival to 9 months | Restricted mean with Greenwood standard error | Interval for the difference |
 | Hazard ratio | Cox model adjusted for age and gender; stratified by cancer type when pooled | Wald |
 | Symptomatic presentation; death within 9 months (HCC) | Logistic regression, validated by bootstrap | Wald |
+| Monthly referrals | c-chart with limits from the pre-pandemic months ([quality_improvement.md](quality_improvement.md)) | Special-cause rules |
 
 The Cox model leaves out stage, tumour size and presentation on purpose. They may be changed by the period itself, so adjusting for them would remove part of what is being described. The proportional-hazards assumption is tested in R (`cox.zph`); no test gave p below 0.05, which with groups this small is not proof that hazards are proportional. The second hazard ratio (M22) censors everyone at 9 months so follow-up is equal.
 

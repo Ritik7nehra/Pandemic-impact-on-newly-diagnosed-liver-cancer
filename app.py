@@ -135,8 +135,12 @@ def render_overview(df: pd.DataFrame, full: pd.DataFrame) -> None:
         delta = after - before
         suffix = {"%": " points", "count": "", "mm": " mm"}[unit]
         column.metric(f"{label} [{mid}]", report.fmt(after, unit), f"{delta:+.0f}{suffix} from {report.fmt(before, unit)}", delta_color="off")
-    plot(charts.monthly_referrals(df))
-    st.caption("Referrals by month of first MDT discussion. Reflects the sidebar filters. [M01]")
+    everything = len(df) == len(full)
+    plot(charts.referrals_over_time(df, monthly=everything))
+    if everything:
+        st.caption("Referrals by month of first MDT discussion. [M01]")
+    else:
+        st.caption("Filtered referrals by quarter of first MDT discussion: single months are too small to show once records are left out. [M01]")
     for line in report.findings(table):
         st.markdown(f"- {line}")
     summary = report.executive_summary(table, len(full))
@@ -174,13 +178,15 @@ def render_clinical_profile(df: pd.DataFrame, table: pd.DataFrame) -> None:
     charts_to_draw = (
         ("Age_Group", "Did the age mix change?", ("<50", "50-59", "60-69", "70-79", "80+"), "M23"),
         ("Gender", "Did the gender mix change?", (), "M25"),
-        ("Etiology", "Did the underlying liver disease change?", (), "not recorded for ICC"),
-        ("Has_Cirrhosis", "Did the share with cirrhosis change?", ("Cirrhosis", "No cirrhosis", NOT_RECORDED), "M26"),
+        ("Etiology", "Did the underlying liver disease change? (HCC)", (), "HCC only; not recorded for ICC"),
+        ("Has_Cirrhosis", "Did the share with cirrhosis change? (HCC)", ("Cirrhosis", "No cirrhosis", NOT_RECORDED), "M26, HCC only"),
         ("PS", "Were patients less fit?", ("0", "1", "2", "3", "4"), "M24"),
     )
     columns = st.columns(2)
     for index, (column, title, order, ref) in enumerate(charts_to_draw):
         frame = df.assign(PS=df["PS"].astype("Int64").astype("string")) if column == "PS" else df
+        if column in ("Etiology", "Has_Cirrhosis"):
+            frame = frame[frame["Cancer_Type_Simple"] == "HCC"]
         with columns[index % 2]:
             plot(charts.cohort_share(frame, column, title, order))
             st.caption(f"[{ref}]")

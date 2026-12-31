@@ -1,4 +1,6 @@
 """Headless dashboard checks, including the defects found in the first version."""
+import json
+
 import pytest
 from streamlit.testing.v1 import AppTest
 
@@ -64,3 +66,27 @@ def test_quality_improvement_tab_ignores_filters():
     assert "Quality improvement" in [tab.label for tab in app.tabs]
     text = " ".join(m.value for m in app.markdown)
     assert "11 months in a row below the centre line, Mar 2020 to Jan 2021." in text
+
+
+def chart(app, title):
+    """The Plotly specification of the chart with this title."""
+    for element in app.get("plotly_chart"):
+        spec = json.loads(element.proto.spec)
+        if spec["layout"]["title"]["text"].endswith(title):
+            return spec
+    raise AssertionError(f"no chart titled {title}")
+
+
+def test_referrals_are_monthly_only_while_no_record_is_filtered_out():
+    """A month of one cancer type, taken from the month for everyone, would give a small count for the other."""
+    assert len(chart(run_app(), "Did monthly referrals change?")["data"][0]["x"]) == 12
+    for filtered in (run_app(Cancer_Type_Simple=["HCC"]), run_app(Gender=["M"])):
+        assert chart(filtered, "Did quarterly referrals change?")["data"][0]["x"] == list(config.WINDOW_QUARTERS)
+
+
+def test_cirrhosis_is_charted_for_hcc_where_it_is_recorded():
+    """The field is recorded for HCC, so it is charted for HCC and not over all records."""
+    spec = chart(run_app(), "Did the share with cirrhosis change? (HCC)")
+    for trace in spec["data"]:
+        assert "Cirrhosis" in trace["y"] and "Not recorded" not in trace["y"]
+    assert len(spec["data"]) == 2

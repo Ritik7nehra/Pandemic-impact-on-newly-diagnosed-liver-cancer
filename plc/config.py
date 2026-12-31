@@ -19,6 +19,7 @@ CENSUS_DATE = date(2021, 11, 29)
 
 # The source `Month` field counts from the start of the study window: 1 = March.
 WINDOW_MONTHS = ("Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb")
+WINDOW_QUARTERS = ("Mar-May", "Jun-Aug", "Sep-Nov", "Dec-Feb")  # three window months each
 
 CANCER_TYPES = ("HCC", "ICC")
 POPULATIONS = ("All PLC", "HCC", "ICC")

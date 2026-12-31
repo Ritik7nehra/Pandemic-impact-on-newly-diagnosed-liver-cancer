@@ -14,8 +14,12 @@ Open licensing does not remove re-identification risk: 334 of 450 rows are uniqu
 |---------|-------|
 | Dashboard and exports show aggregates only | `app.py`; row-level view needs `PLC_ALLOW_ROW_LEVEL=1` |
 | Counts of 1-4 are hidden, with more cells hidden when one, or their total, could be worked out by subtraction | `plc/privacy.py` |
+| A figure over both cancer types is hidden where it would give away one type's count by subtraction | `plc/privacy.py`, `tests/test_metrics_privacy.py` |
+| A chart never picks its cover cells where a published metric would restore them | `plc/privacy.py`, `tests/test_metrics_privacy.py` |
 | Filtered selections under 20 records show nothing | `app.py` |
-| The static HTML page embeds aggregates only | `generate_static_dashboard.py` |
+| Once any record is filtered out, referrals are charted by quarter, so a month cannot be taken from the month for everyone | `app.py`, `plc/charts.py`, `tests/test_app.py` |
+| The static HTML page embeds suppressed aggregates only. A test solves every figure in it together and requires that no count of 1-4 can be recovered | `plc/page.py`, `tests/test_dashboard.py` |
+| Survival curves stop when under 10 remain at risk; the page's curve for all records also stops before one cancer type's number at risk falls to 1-4 | `plc/page.py`, `plc/charts.py` |
 | Tests and AI demonstrations use fabricated records | `plc/synthetic.py` |
 | The claims simulation uses only fabricated records and never reads the study files | `claims_sim/`, `tests/test_claims_sim.py` |
 | The Excel workbook is built from the suppressed aggregate files and made-up records, and carries no local paths or personal metadata | `plc/excel.py`, `tests/test_excel.py` |
@@ -32,6 +36,10 @@ Open licensing does not remove re-identification risk: 334 of 450 rows are uniqu
 ## What these controls do not do
 
 - Suppression is not formal statistical disclosure control. Comparing different filter selections could still reveal a small group.
+- A survival curve steps down month by month, so the number who died or were lost to follow-up in one month can be worked out and can be small.
+- `reports/publication_reconciliation.csv` repeats counts from the published paper's tables, some of them under 5.
+- How many records are missing a field is reported as data quality, and is not hidden, so some of those counts, a few under 5, can be worked out from the charts and reports together. Cells for missing values are therefore never relied on to hide another count.
+- Until 31 December 2026, a few small ICC counts could be worked out by combining published figures, or in the app by comparing a chart of all patients with the same chart filtered to HCC. The current files and code close this; earlier commits still hold the old ones, and history has not been rewritten.
 - A hosted copy has no login. The static page [on Hugging Face](https://huggingface.co/spaces/Ritik7nehra/liver-cancer-pandemic-dashboard) is public; it holds aggregates only.
 - The data quality tab shows how many records each check flags, which can be 2 or 4. These count data problems, not a patient group.
 - The raw and prepared CSVs are in the public repository and its history.

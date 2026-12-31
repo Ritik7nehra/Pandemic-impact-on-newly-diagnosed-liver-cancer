@@ -4,7 +4,7 @@ A clinical outcomes and service-impact analytics project. It asks how referrals,
 
 It takes a published dataset from question to cohort definition, data checks, analysis and stakeholder reporting. It is descriptive: it does not show that the pandemic caused any change, and it is not for clinical decisions.
 
-**Live page:** [the static dashboard on Hugging Face](https://huggingface.co/spaces/Ritik7nehra/liver-cancer-pandemic-dashboard) (aggregates only, no filters).
+**Live page:** [the static dashboard on Hugging Face](https://huggingface.co/spaces/Ritik7nehra/liver-cancer-pandemic-dashboard) (aggregates only). See [the interactive page](#the-interactive-page) for what it does.
 
 ## What the data shows
 
@@ -29,6 +29,17 @@ Of 170 values taken from the [published study](https://doi.org/10.1136/bmjgast-2
 | [![Overview tab](docs/screenshots/overview.png)](docs/screenshots/overview.png) | [![Pandemic impact tab](docs/screenshots/pandemic-impact.png)](docs/screenshots/pandemic-impact.png) |
 
 Also: [clinical profile](docs/screenshots/clinical-profile.png), [treatment and survival](docs/screenshots/treatment-and-survival.png), [surveillance](docs/screenshots/surveillance.png) and [quality improvement](docs/screenshots/quality-improvement.png). Taken on 31 December 2026 from the dashboard run locally. The data quality tab is left out, because its table shows how many records each check flags, which can be 2 or 4.
+
+## The interactive page
+
+[`static_dashboard.html`](static_dashboard.html) is one self-contained file: no server, no network, no library downloads. Open it in a browser to:
+
+- switch between all referrals, HCC and ICC, and show or hide either period;
+- move between findings, diagnosis, treatment and survival, surveillance, patients, every metric and the method;
+- hover or use the keyboard for exact values, play the survival curves month by month, search and sort the metrics, and download them as CSV;
+- use a dark or light theme, on a phone or a desktop.
+
+It receives only suppressed aggregates, including for views that are not on screen. A [test](tests/test_dashboard.py) solves everything it publishes together and fails if any count of 1-4 can be recovered. It is built by `plc/page.py` and `plc/web/`.
 
 ## Skills and evidence
 
@@ -75,6 +86,7 @@ Also: [clinical profile](docs/screenshots/clinical-profile.png), [treatment and 
 | ELT with dbt, data tests, reconciliation | [dbt project](dbt/dbt_project.yml), [tests](tests/test_dbt.py) | Verified |
 | Cloud warehouse: BigQuery | [dbt project](bi/bigquery/dbt_project.yml), [notes](bi/bigquery/README.md) | Untested |
 | Streamlit dashboard | [app](app.py), [tests](tests/test_app.py) | Verified |
+| Interactive web page without a server (HTML, CSS, JavaScript, SVG charts) | [page](static_dashboard.html), [script](plc/web/page.js), [data](plc/page.py), [tests](tests/test_dashboard.py) | Verified |
 | Tableau | [workbook](bi/tableau/liver_outcomes.twbx), [what was checked](bi/README.md) | Verified |
 | Power BI | [DAX measures](bi/powerbi/measures.dax), [notes](bi/powerbi/README.md) | Untested |
 | KPI definitions and dashboard-ready tables | [definitions](docs/requirements.md), [BI tables](reports/bi/fact_metric.csv) | Verified |
@@ -123,6 +135,7 @@ flowchart LR
 | `plc/` | Pipeline, checks, statistics, metrics, suppression, charts, narrative |
 | `app.py` | Streamlit dashboard |
 | `prepare_data.py`, `run_analysis.py`, `generate_static_dashboard.py` | Command-line builds |
+| `plc/web/` | HTML, CSS and JavaScript of the interactive page |
 | `sql/` | Star schema, metric queries and analysis queries |
 | `dbt/` | Optional dbt models and data tests on DuckDB |
 | `r/` | R script that recomputes the survival and regression results |
@@ -296,7 +309,8 @@ The dashboard, exports and static page show aggregates, hide counts of 1-4 and w
 | Excel workbook | Opened in Excel 16.118.1 on macOS: 134 reconciliation rows, 0 mismatches; its Power Query script ran only on rows written into it, so file import and refresh are **untested** |
 | dbt build and comparison with Python | Run locally on macOS with Python 3.11, dbt-core 1.12.8, DuckDB 2.0.1 |
 | Dashboard | Run locally; screenshots taken 31 December 2026 |
-| Public deployment | The static page is [on Hugging Face](https://huggingface.co/spaces/Ritik7nehra/liver-cancer-pandemic-dashboard) (checked 31 December 2026); the interactive dashboard is **not deployed** |
+| Interactive static page | Built, tested and checked in a browser locally on 31 December 2026, at desktop and phone widths |
+| Public deployment | The static page is [on Hugging Face](https://huggingface.co/spaces/Ritik7nehra/liver-cancer-pandemic-dashboard). An earlier version of it was checked there on 31 December 2026. The Streamlit dashboard is **not deployed** |
 | Live Claude API call | **Not done**: one attempt on 31 December 2026 was rejected for lack of API credit |
 | Tableau | The packaged workbook was opened and checked in Tableau Desktop Public Edition 2026.3.3 on macOS; **not published** |
 | Power BI | Files and measures written; **untested** |
@@ -307,7 +321,7 @@ The dashboard, exports and static page show aggregates, hide counts of 1-4 and w
 
 [`static_dashboard.html`](static_dashboard.html) is hosted as a free [Hugging Face static Space](https://huggingface.co/spaces/Ritik7nehra/liver-cancer-pandemic-dashboard). The Space holds a short page that loads the file from this repository at one fixed commit, so update that commit ID there after rebuilding the file.
 
-The interactive dashboard is not deployed. On Hugging Face it would need a Docker Space, which required a paid plan on 31 December 2026. To use [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app), choose this repository, the branch you want and `app.py`, with Python 3.11. A public app has no login, so decide first whether these aggregates should be public. Leave `PLC_ALLOW_ROW_LEVEL` unset.
+The Streamlit dashboard is not deployed. On Hugging Face it would need a Docker Space, which required a paid plan on 31 December 2026. To use [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app), choose this repository, the branch you want and `app.py`, with Python 3.11. A public app has no login, so decide first whether these aggregates should be public. Leave `PLC_ALLOW_ROW_LEVEL` unset.
 
 ## Limitations
 

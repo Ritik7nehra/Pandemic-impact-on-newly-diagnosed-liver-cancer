@@ -51,18 +51,26 @@ def cohort_share(df: pd.DataFrame, column: str, title: str, order: tuple[str, ..
     return _layout(fig, title, x_title="% of cohort", height=max(300, 120 + 48 * len(categories)))
 
 
-def monthly_referrals(df: pd.DataFrame) -> go.Figure:
+def referrals_over_time(df: pd.DataFrame, monthly: bool = True) -> go.Figure:
+    """Referrals by month, or by quarter for a filtered selection.
+
+    A month of a filtered selection can be subtracted from the same month of all records to give a
+    small count for the records left out. Quarters are far less likely to do that.
+    """
+    labels = list(config.WINDOW_MONTHS if monthly else config.WINDOW_QUARTERS)
+    periods = df["Month_Order"].astype(int) if monthly else (df["Month_Order"].astype(int) - 1) // 3 + 1
     fig = go.Figure()
     for cohort, color in COHORT_COLORS.items():
-        counts = df.loc[df["Cohort"] == cohort, "Month_Order"].value_counts().reindex(range(1, 13), fill_value=0)
+        counts = periods[df["Cohort"] == cohort].value_counts().reindex(range(1, len(labels) + 1), fill_value=0)
         if not counts.sum():
             continue
         shown = counts.where(~counts.between(1, config.SMALL_CELL - 1))
-        fig.add_scatter(x=list(config.WINDOW_MONTHS), y=shown, name=cohort, mode="lines+markers",
+        fig.add_scatter(x=labels, y=shown.to_numpy(), name=cohort, mode="lines+markers",
                         line=dict(color=color, width=2), marker=dict(size=8), connectgaps=False)
     fig.update_yaxes(rangemode="tozero")
     fig.update_layout(hovermode="x unified")
-    return _layout(fig, "Did monthly referrals change?", x_title="Month of study window (March to February)", y_title="Referrals")
+    title, x_title = ("Did monthly referrals change?", "Month") if monthly else ("Did quarterly referrals change?", "Quarter")
+    return _layout(fig, title, x_title=f"{x_title} of study window (March to February)", y_title="Referrals")
 
 
 def control_chart(counts: pd.Series) -> go.Figure:

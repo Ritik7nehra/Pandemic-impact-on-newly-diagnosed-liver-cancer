@@ -75,6 +75,7 @@ Metrics M01 to M26 are defined once in [`plc/metrics.py`](../plc/metrics.py). Th
 | REQ-15 | Offer the data as a simple analytical model with SQL that agrees with Python |
 | REQ-16 | Show that the repository data matches the authors' published file |
 | REQ-17 | Rebuild the data model in SQL with dbt, run the data checks there and show it agrees with Python |
+| REQ-18 | Show claims analysis and a quality measure on fabricated records, labelled as a simulation |
 
 [traceability.md](traceability.md) links each requirement to code and tests.
 

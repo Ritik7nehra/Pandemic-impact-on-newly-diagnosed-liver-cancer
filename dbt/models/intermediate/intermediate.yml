@@ -1,0 +1,34 @@
+models:
+  - name: int_referrals
+    description: Source columns plus the derived fields listed in data_dictionary.csv. Record-level.
+    columns:
+      - name: record_number
+        data_tests: [unique, not_null]
+      - name: Cohort
+        data_tests:
+          - not_null:
+              name: rc04_cohort_present
+          - accepted_values:
+              name: cohort_is_known
+              arguments:
+                values: ['Pre-pandemic', 'Pandemic', 'Unassigned']
+      - name: Cancer_Type_Simple
+        data_tests:
+          - not_null:
+              name: rc04_cancer_type_present
+      - name: Treatment_Category
+        data_tests:
+          - not_null:
+              name: rc04_treatment_category_present
+      - name: Age_Group
+        data_tests:
+          - not_null:
+              name: rc04_age_group_present
+      - name: Tumour_Size_Group
+        data_tests:
+          - not_null:
+              name: rc04_size_group_present
+      - name: Stage_Group
+        data_tests:
+          - not_null:
+              name: rc04_stage_group_present

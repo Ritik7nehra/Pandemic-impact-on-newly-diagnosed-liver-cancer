@@ -1,0 +1,21 @@
+# Run from this folder:  cd dbt && dbt build
+# Every table stays in dbt/target/plc.duckdb, which holds record-level data and is not committed.
+name: plc
+version: "1.0.0"
+profile: plc
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+models:
+  plc:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

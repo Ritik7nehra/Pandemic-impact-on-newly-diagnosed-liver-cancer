@@ -4,6 +4,8 @@ A clinical outcomes and service-impact analytics project. It asks how referrals,
 
 It takes a published dataset from question to cohort definition, data checks, analysis and stakeholder reporting. It is descriptive: it does not show that the pandemic caused any change, and it is not for clinical decisions.
 
+**Live page:** [the static dashboard on Hugging Face](https://huggingface.co/spaces/Ritik7nehra/liver-cancer-pandemic-dashboard) (aggregates only, no filters).
+
 ## What the data shows
 
 | Finding | Before → during | Difference (95% CI) | Metric |
@@ -20,6 +22,85 @@ These are exploratory comparisons. After Holm correction for 30 tests, only the 
 
 Of 170 values taken from the [published study](https://doi.org/10.1136/bmjgast-2021-000794), 161 are reproduced and 9 differ, 4 of them without a known reason ([details](docs/analysis_plan.md#comparison-with-the-published-study)).
 
+## Screenshots
+
+| Overview | Pandemic impact |
+|----------|-----------------|
+| [![Overview tab](docs/screenshots/overview.png)](docs/screenshots/overview.png) | [![Pandemic impact tab](docs/screenshots/pandemic-impact.png)](docs/screenshots/pandemic-impact.png) |
+
+Also: [clinical profile](docs/screenshots/clinical-profile.png), [treatment and survival](docs/screenshots/treatment-and-survival.png), [surveillance](docs/screenshots/surveillance.png) and [quality improvement](docs/screenshots/quality-improvement.png). Taken on 31 December 2026 from the dashboard run locally. The data quality tab is left out, because its table shows how many records each check flags, which can be 2 or 4.
+
+## Skills and evidence
+
+**Verified:** run, and checked by tests or by hand. **Simulated:** works on made-up records or a hypothetical design, so nothing real was tested. **Untested:** written, but not run in the tool or service it is meant for.
+
+### Data analysis and programming
+
+| Skill | Evidence | Status |
+|-------|----------|--------|
+| Advanced SQL: joins, aggregation, common table expressions, window functions | [queries](sql/queries.sql), [tests](tests/test_sql.py) | Verified |
+| Python, pandas, NumPy | [metrics](plc/metrics.py), [tests](tests/test_study_data.py) | Verified |
+| R | [cross-check script](r/crosscheck.R), [its results](reports/r_crosscheck.csv) | Verified |
+| Excel: lookups, PivotTable, reconciliation | [workbook](excel/liver_outcomes.xlsx), [what was checked](excel/README.md) | Verified |
+| Excel: Power Query file import and refresh | [query](excel/power_query.pq), [what was checked](excel/README.md) | Untested |
+| Data profiling, cleaning and reproducible analysis | [checks](plc/quality.py), [build](prepare_data.py) | Verified |
+| Cohorts, confidence intervals, survival, regression with internal validation | [statistics report](reports/statistics.md), [models](plc/models.py) | Verified |
+| Experiment design, sample size, power, A/B analysis | [hypothetical protocol](docs/experiment_protocol.md), [power](plc/power.py) | Simulated |
+
+### Healthcare analytics
+
+| Skill | Evidence | Status |
+|-------|----------|--------|
+| Clinical outcomes: presentation, stage, treatment, survival | [summary](analysis_summary.md), [statistics](plc/stats.py) | Verified |
+| Quality improvement: control chart | [control chart](plc/spc.py), [tests](tests/test_spc.py) | Verified |
+| Quality improvement: driver diagram and fictional improvement cycle | [document](docs/quality_improvement.md) | Simulated |
+| Claims analysis and claim processing steps | [claim journey](claims_sim/journey.py), [notes](claims_sim/README.md) | Simulated |
+| Quality measure: CMS MIPS 401 (not HEDIS or STAR) | [measure SQL](claims_sim/measure.sql), [results](claims_sim/report.md) | Simulated |
+| Healthcare definitions and source-to-metric mapping | [lineage](docs/lineage.md), [data dictionary](data_dictionary.csv) | Verified |
+| Privacy, governance and small-count controls | [privacy](docs/privacy.md), [suppression](plc/privacy.py), [tests](tests/test_metrics_privacy.py) | Verified |
+| Missingness, bias, follow-up differences, uncertainty | [methods](docs/analysis_plan.md), [data quality](reports/data_quality.md) | Verified |
+
+### Business analysis
+
+| Skill | Evidence | Status |
+|-------|----------|--------|
+| Requirements, use cases, process flow, traceability | [requirements](docs/requirements.md), [process](docs/process_flow.md), [traceability](docs/traceability.md) | Verified |
+| Interface mapping, change request, acceptance test cases (fictional) | [mapping](claims_sim/docs/interface_mapping.md), [change request](claims_sim/docs/change_request.md), [test cases](claims_sim/docs/uat_test_cases.md) | Simulated |
+
+### Data engineering and BI
+
+| Skill | Evidence | Status |
+|-------|----------|--------|
+| Relational and analytical data model | [schema](sql/schema.sql), [data models](docs/data_model.md) | Verified |
+| ELT with dbt, data tests, reconciliation | [dbt project](dbt/dbt_project.yml), [tests](tests/test_dbt.py) | Verified |
+| Cloud warehouse: BigQuery | [dbt project](bi/bigquery/dbt_project.yml), [notes](bi/bigquery/README.md) | Untested |
+| Streamlit dashboard | [app](app.py), [tests](tests/test_app.py) | Verified |
+| Tableau | [workbook](bi/tableau/liver_outcomes.twbx), [what was checked](bi/README.md) | Verified |
+| Power BI | [DAX measures](bi/powerbi/measures.dax), [notes](bi/powerbi/README.md) | Untested |
+| KPI definitions and dashboard-ready tables | [definitions](docs/requirements.md), [BI tables](reports/bi/fact_metric.csv) | Verified |
+| Reproducible tests and Git CI | [workflow](.github/workflows/ci.yml) | Verified |
+
+### AI and automation
+
+| Skill | Evidence | Status |
+|-------|----------|--------|
+| AI-worded summary of aggregate results, against the live API | [code](plc/narrative.py) | Untested |
+| Checks that stop an AI draft inventing figures | [code](plc/narrative.py), [tests](tests/test_narrative.py) | Verified |
+
+### Not demonstrated
+
+| What | What it would take |
+|------|--------------------|
+| MCS, BISS, CWF, HIGLAS, PECOS, Facets, SAP, Palantir | Employer or contractor access to the real system. The claims simulation imitates the jobs a few of them do; that is not experience with them |
+| Real Medicare claims | An approved data use agreement |
+| HEDIS or STAR compliance | An NCQA licence, certified measure logic and health plan data |
+| Causal effect of the pandemic | A comparison group the pandemic did not affect |
+| A/B testing on real users | A real intervention with random assignment |
+| Machine learning beyond logistic regression | Far more than 450 records |
+| Airflow | A recurring data feed; this is one fixed file |
+
+Savings and HIPAA certification are not claimed.
+
 ## How it fits together
 
 ```mermaid
@@ -29,6 +110,12 @@ flowchart LR
     E --> G[Narrative]
     C --> H[Dashboard and static page]
     C --> I[SQLite mart]
+    C --> K[Models and study design]
+    A --> L[R cross-check]
+    L -. compared .- D
+    L -. compared .- K
+    A --> J[dbt models on DuckDB]
+    J -. compared by tests .- D
 ```
 
 | Path | Contents |
@@ -36,8 +123,10 @@ flowchart LR
 | `plc/` | Pipeline, checks, statistics, metrics, suppression, charts, narrative |
 | `app.py` | Streamlit dashboard |
 | `prepare_data.py`, `run_analysis.py`, `generate_static_dashboard.py` | Command-line builds |
-| `sql/` | Star schema and example queries |
-| `reports/` | Generated data-quality report, published-value comparison, BI CSVs |
+| `sql/` | Star schema, metric queries and analysis queries |
+| `dbt/` | Optional dbt models and data tests on DuckDB |
+| `r/` | R script that recomputes the survival and regression results |
+| `reports/` | Generated data-quality, statistics and published-value reports, R results, BI CSVs |
 | `reference/published_values.csv` | Figures transcribed from the study |
 | `tests/` | Automated tests |
 | `docs/` | Requirements, methods, traceability, privacy, data model |
@@ -75,7 +164,17 @@ Install `requirements-dev.txt` first for tests and lint.
 | Check committed reports are current | `python run_analysis.py --check` |
 | Rebuild the static HTML page (aggregates only) | `python generate_static_dashboard.py` |
 | Build the SQL mart and run the queries | `python -m plc.mart --run-queries` |
+| Build and test the dbt models ([needs its own environment](docs/data_model.md#dbt-models-on-duckdb)) | `cd dbt && dbt build` |
 | Make fabricated records | `python -m plc.synthetic` |
+| Rewrite the control chart results | `python -m plc.spc` |
+| Run the claims and quality measure simulation | `python -m claims_sim` |
+| Recompute the results in R (needs Docker) | `docker run --rm --network none -v "$PWD:/work:ro" -v "$PWD/reports:/out" -w /work rocker/r-ver:4.6.2 Rscript r/crosscheck.R /out/r_crosscheck.csv` |
+| Compare those R results with Python | `python -m plc.crosscheck` |
+| Rebuild the statistics report | `python -m plc.models` |
+| Rebuild the Excel workbook (needs `requirements-dev.txt`) | `python -m plc.excel` |
+| Rebuild the BI data files and made-up cloud seeds | `python -m plc.bi` |
+| Rebuild the Tableau workbook (needs `requirements-tableau.txt`) | `python -m plc.bi --package` |
+| Build the cloud models locally (needs `requirements-bigquery.txt` or `requirements-dbt.txt`) | `cd bi/bigquery && dbt build --profiles-dir .` |
 | Write the narrative (no AI) | `python -m plc.narrative` |
 | Compare the data with the authors' spreadsheet (download it first) | `python -m plc.source path/to/published.xlsx` |
 | Run tests | `python -m pytest` |
@@ -110,15 +209,42 @@ Install `requirements-dev.txt` first for tests and lint.
 | Did first treatment or waiting time change? | Treatment and survival tab, M12-M14 |
 | Did survival differ once follow-up is accounted for? | Treatment and survival tab, M16-M22 |
 | Did surveillance adherence change? | Surveillance tab, M15 |
+| Was the monthly fall in referrals more than ordinary variation? | Quality improvement tab, M01 |
 | Which fields limit the conclusions? | Data quality and export tab |
 
 ## How results are checked
 
 - Schema, range, duplicate and consistency checks before analysis, and source-to-derived reconciliation after ([reports/data_quality.md](reports/data_quality.md)).
 - Statistics compared with textbook values and independent implementations.
+- Survival, Cox and logistic results recomputed in R from the source file.
 - SQL results compared with Python results.
+- dbt models compared with the Python package: every derived value, check count and covered metric.
 - Headline results compared with the published study.
 - Requirements linked to tests ([docs/traceability.md](docs/traceability.md), which also lists the gaps).
+
+## Statistics, models and study design
+
+[reports/statistics.md](reports/statistics.md) covers:
+
+- **R cross-check.** [r/crosscheck.R](r/crosscheck.R) recomputes the Kaplan-Meier, log-rank, Cox and logistic results from the source file, and all 99 compared values agree within the stated tolerances. Its proportional-hazards tests found no evidence of a departure, which is not proof of none.
+- **Two logistic models** (symptomatic presentation; death within 9 months in HCC), with bootstrap-corrected discrimination and calibration. They describe this one audit and are **not for clinical use**.
+- **Detectable differences** for these group sizes, and a [protocol for a hypothetical reminder trial](docs/experiment_protocol.md) analysed on **simulated data**.
+
+## Quality improvement
+
+[docs/quality_improvement.md](docs/quality_improvement.md) holds a control chart of monthly referrals, with limits from the pre-pandemic year and tested special-cause rules: referrals sat below the centre line for 11 months in a row from March 2020. The limits are provisional and season cannot be separated. The same page has a draft surveillance driver diagram and a **fictional** improvement cycle. No improvement work was carried out.
+
+## Excel workbook
+
+[excel/](excel/README.md) holds a workbook built by `python -m plc.excel`: aggregate study figures with XLOOKUP, a reconciliation of Excel formulas against the Python values, and a PivotTable of made-up records. No patient rows are in it.
+
+## BI tools and cloud
+
+[bi/](bi/README.md) holds the same aggregate figures for Tableau (a packaged workbook), Power BI (a star schema and DAX measures, **untested**) and BigQuery (a dbt project that loads aggregates and made-up claims only). All are keyed on the metric IDs and built by script from the suppressed report files.
+
+## Claims and quality measure simulation
+
+**Simulated, synthetic data, no access to CMS systems.** The study holds no claims, so [claims_sim/](claims_sim/README.md) uses fabricated ones: a simplified claim journey, a ledger reconciliation and a public CMS liver cancer screening measure (MIPS Quality ID 401) in SQL, with test cases and analyst documents. It never reads the study files.
 
 ## Demonstration without study data
 
@@ -130,13 +256,13 @@ python -m plc.synthetic
 PLC_DATA_PATH=build/synthetic.csv streamlit run app.py
 ```
 
-In PowerShell, set `$env:PLC_DATA_PATH="build/synthetic.csv"` first, then run Streamlit. The fabricated records say nothing about patients. No screenshots are included in the repository.
+In PowerShell, set `$env:PLC_DATA_PATH="build/synthetic.csv"` first, then run Streamlit. The fabricated records say nothing about patients.
 
 ## Optional AI-drafted narrative
 
 `python -m plc.narrative --llm` asks Claude (`claude-opus-5-6`) to word the results. The model is told which values went up or down, **not the values**. It writes sentences with placeholders, and code inserts every number, interval and metric ID. A draft that cites an unknown result, adds a number, contradicts the direction or uses listed causal terms is discarded in favour of a fixed template. Accepted text is labelled as AI-generated and still needs human review: these rules cannot prove the wording is right.
 
-It uses synthetic data unless you add `--allow-real-aggregates`, and the dashboard never calls a model. **The call has been tested only against a local stand-in server, never against the live API.**
+It uses synthetic data unless you add `--allow-real-aggregates`, and the dashboard never calls a model. **The call has only worked against a local stand-in server.** One live attempt on 31 December 2026 was rejected before the model ran, because the account had no API credit.
 
 ```bash
 python -m pip install -r requirements-ai.txt
@@ -154,23 +280,34 @@ API use is billed. This model requires 30-day data retention, so it is not avail
 
 ## Privacy
 
-The dashboard, exports and static page show aggregates, hide counts of 1-4 and withhold selections under 20 records. Row-level viewing is off unless `PLC_ALLOW_ROW_LEVEL=1`. The source rows have no direct identifiers but most are unique on a few attributes, and they are in this public repository. See [docs/privacy.md](docs/privacy.md).
+The dashboard, exports and static page show aggregates, hide counts of 1-4 and withhold selections under 20 records. Row-level viewing is off unless `PLC_ALLOW_ROW_LEVEL=1`. The source rows have no direct identifiers but most are unique on a few attributes, and they are in this public repository. The optional dbt build writes a record-level database to `dbt/target/`, which Git ignores. See [docs/privacy.md](docs/privacy.md).
 
 ## What has and has not been run
 
 | Item | Status |
 |------|--------|
 | Tests, lint, data and report builds | Run locally on macOS with Python 3.11 |
-| CI workflow | Passed on GitHub on 30 December 2026 |
-| Dashboard | Run locally |
-| Public deployment | **Not done** |
-| Live Claude API call | **Not done** |
-| Power BI or Tableau | **Not used**; only CSV files are provided |
+| CI workflow | The main, dbt and R jobs passed on GitHub on 31 December 2026 (commit `9485102`) |
+| R cross-check | Passed locally and in GitHub Actions, in the `rocker/r-ver:4.6.2` container (R 4.6.2, survival 3.8.12) |
+| Logistic models | Internally validated only; **not tested on other patients** |
+| Reminder trial | **Hypothetical**: not run; its analysis uses simulated data |
+| Quality improvement | Control chart computed and tested; driver diagram is a draft and the improvement cycle is **fictional** |
+| Claims and measure simulation | Run locally; every record is fabricated and nothing was tested against a CMS system |
+| Excel workbook | Opened in Excel 16.118.1 on macOS: 134 reconciliation rows, 0 mismatches; its Power Query script ran only on rows written into it, so file import and refresh are **untested** |
+| dbt build and comparison with Python | Run locally on macOS with Python 3.11, dbt-core 1.12.8, DuckDB 2.0.1 |
+| Dashboard | Run locally; screenshots taken 31 December 2026 |
+| Public deployment | The static page is [on Hugging Face](https://huggingface.co/spaces/Ritik7nehra/liver-cancer-pandemic-dashboard) (checked 31 December 2026); the interactive dashboard is **not deployed** |
+| Live Claude API call | **Not done**: one attempt on 31 December 2026 was rejected for lack of API credit |
+| Tableau | The packaged workbook was opened and checked in Tableau Desktop Public Edition 2026.3.3 on macOS; **not published** |
+| Power BI | Files and measures written; **untested** |
+| BigQuery | The dbt project builds and matches Python on DuckDB; **not yet run in BigQuery** |
 | Repository CSV against the published spreadsheet | Matched on 30 December 2026: 450 records, 27 columns, no differing cells |
 
 ## Deploying
 
-To use [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app), choose this repository, the branch you want and `app.py`, with Python 3.11. A public app has no login, so decide first whether these aggregates should be public. Leave `PLC_ALLOW_ROW_LEVEL` unset.
+[`static_dashboard.html`](static_dashboard.html) is hosted as a free [Hugging Face static Space](https://huggingface.co/spaces/Ritik7nehra/liver-cancer-pandemic-dashboard). The Space holds a short page that loads the file from this repository at one fixed commit, so update that commit ID there after rebuilding the file.
+
+The interactive dashboard is not deployed. On Hugging Face it would need a Docker Space, which required a paid plan on 31 December 2026. To use [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app), choose this repository, the branch you want and `app.py`, with Python 3.11. A public app has no login, so decide first whether these aggregates should be public. Leave `PLC_ALLOW_ROW_LEVEL` unset.
 
 ## Limitations
 
@@ -182,12 +319,20 @@ One centre, one baseline year, referred patients only, retrospective (pre-pandem
 - [Requirements, cohorts and use cases](docs/requirements.md)
 - [Process flow](docs/process_flow.md)
 - [Methods, bias and published-value comparison](docs/analysis_plan.md)
+- [Statistics, models and study design](reports/statistics.md)
+- [Hypothetical trial protocol](docs/experiment_protocol.md)
+- [Quality improvement: control chart, driver diagram, improvement cycle](docs/quality_improvement.md)
 - [Traceability](docs/traceability.md)
 - [Data lineage](docs/lineage.md)
 - [Data models](docs/data_model.md)
 - [Privacy](docs/privacy.md)
+- [Claims and quality measure simulation](claims_sim/README.md)
+- [Excel workbook](excel/README.md)
+- [BI tools and cloud](bi/README.md)
 - [Change request, fictional training example](docs/change_request_training_example.md)
 
 ## Data source and licence
 
-Data: Daniel Geh and Helen Reeves, Newcastle University, [doi:10.25405/data.ncl.19590727.v2](https://doi.org/10.25405/data.ncl.19590727.v2), CC BY 4.0. See [DATA_NOTICE.md](DATA_NOTICE.md). The code has no software licence.
+Data: Daniel Geh and Helen Reeves, Newcastle University, [doi:10.25405/data.ncl.19590727.v2](https://doi.org/10.25405/data.ncl.19590727.v2), CC BY 4.0. See [DATA_NOTICE.md](DATA_NOTICE.md). The data is not covered by the code's licence.
+
+The code is under the [MIT licence](LICENSE).

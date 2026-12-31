@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 
-from plc import config, privacy, stats
+from plc import config, privacy, spc, stats
 
 COHORT_COLORS = {config.PRE: "#338ced", config.PAN: "#e76624"}
 INK, MUTED, GRID = "#f8fafc", "#a7b0c0", "rgba(255,255,255,0.10)"
@@ -63,6 +63,33 @@ def monthly_referrals(df: pd.DataFrame) -> go.Figure:
     fig.update_yaxes(rangemode="tozero")
     fig.update_layout(hovermode="x unified")
     return _layout(fig, "Did monthly referrals change?", x_title="Month of study window (March to February)", y_title="Referrals")
+
+
+def control_chart(counts: pd.Series) -> go.Figure:
+    """Monthly referrals against limits from the pre-pandemic months. Signals are diamonds, so they do not rely on colour."""
+    limits = spc.c_chart(counts.iloc[: spc.BASELINE])
+    marked = spc.flagged(spc.signals(counts, limits))
+    months = list(counts.index)
+    fig = go.Figure(go.Scatter(x=months, y=counts, mode="lines", line=dict(color=MUTED, width=1), showlegend=False, hoverinfo="skip"))
+    for number, (cohort, color) in enumerate(COHORT_COLORS.items()):
+        positions = range(number * 12, number * 12 + 12)
+        fig.add_scatter(
+            x=[months[i] for i in positions], y=[counts.iloc[i] for i in positions], mode="markers", name=cohort, legendgroup=cohort, showlegend=False,
+            marker=dict(color=color, size=[13 if i in marked else 8 for i in positions], symbol=["diamond" if i in marked else "circle" for i in positions]),
+            customdata=["part of a signal" if i in marked else "no signal" for i in positions],
+            hovertemplate="%{x}: %{y} referrals, %{customdata}<extra></extra>",
+        )
+    for cohort, color in COHORT_COLORS.items():  # legend keys, so a period is never shown with the signal shape
+        fig.add_scatter(x=[None], y=[None], mode="markers", name=cohort, legendgroup=cohort, marker=dict(color=color, size=9, symbol="circle"))
+    fig.add_scatter(x=[None], y=[None], mode="markers", name="Diamond: part of a signal", marker=dict(color=MUTED, size=11, symbol="diamond"))
+    for label, value, dash in (("Upper limit", limits.upper, "dash"), ("Centre", limits.centre, "solid"), ("Lower limit", limits.lower, "dash")):
+        fig.add_hline(y=value, line=dict(color=MUTED, width=1, dash=dash))
+        fig.add_annotation(x=1.0, xref="paper", xanchor="left", y=value, text=f"{label} {value:.2f}", showarrow=False, font=dict(color=MUTED, size=11))
+    fig.add_vline(x=spc.BASELINE - 0.5, line=dict(color=MUTED, width=1, dash="dot"))
+    fig.update_yaxes(range=[0, max(limits.upper, float(counts.max())) * 1.1])
+    fig = _layout(fig, "Were monthly referrals outside the usual variation?", y_title="Referrals", height=440)
+    fig.update_layout(margin=dict(r=120))
+    return fig
 
 
 def referrals_by_type(df: pd.DataFrame) -> go.Figure:

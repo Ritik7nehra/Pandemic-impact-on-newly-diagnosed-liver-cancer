@@ -1,0 +1,57 @@
+// Measures for the model described in README.md.
+// UNTESTED: written without Power BI, which needs Windows. Nothing here has been run.
+
+Metric value =
+IF (
+    HASONEVALUE ( dim_metric[metric_id] )
+        && HASONEVALUE ( dim_population[population] )
+        && HASONEVALUE ( dim_cohort[cohort] ),
+    MAX ( fact_value[value] )
+)
+
+Pre-pandemic value =
+CALCULATE ( [Metric value], dim_cohort[cohort] = "Pre-pandemic" )
+
+Pandemic value =
+CALCULATE ( [Metric value], dim_cohort[cohort] = "Pandemic" )
+
+Is hidden =
+CALCULATE ( COUNTROWS ( fact_value ), fact_value[hidden] = TRUE () ) > 0
+
+Value label =
+VAR Unit = SELECTEDVALUE ( dim_metric[unit] )
+RETURN
+    SWITCH (
+        TRUE (),
+        [Is hidden], "Hidden (small count)",
+        ISBLANK ( [Metric value] ), BLANK (),
+        Unit = "count", FORMAT ( [Metric value], "#,0" ),
+        Unit = "%", FORMAT ( [Metric value], "0.0" ) & "%",
+        Unit = "months", FORMAT ( [Metric value], "0.0" ) & " months",
+        Unit = "mm" || Unit = "years", FORMAT ( [Metric value], "0" ) & " " & Unit,
+        FORMAT ( [Metric value], "0.000" )
+    )
+
+Referrals =
+CALCULATE ( [Metric value], dim_metric[metric_id] = "M01" )
+
+Change =
+IF (
+    HASONEVALUE ( dim_metric[metric_id] ) && HASONEVALUE ( dim_population[population] ),
+    MAX ( fact_change[value] )
+)
+
+Change lower 95% =
+IF ( NOT ISBLANK ( [Change] ), MAX ( fact_change[ci_low] ) )
+
+Change upper 95% =
+IF ( NOT ISBLANK ( [Change] ), MAX ( fact_change[ci_high] ) )
+
+Holm-adjusted p =
+IF (
+    HASONEVALUE ( dim_metric[metric_id] ) && HASONEVALUE ( dim_population[population] ),
+    MAX ( fact_change[p_holm] )
+)
+
+Change meaning =
+SELECTEDVALUE ( dim_metric[change_row_holds] )

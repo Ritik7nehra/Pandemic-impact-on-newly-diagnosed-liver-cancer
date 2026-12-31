@@ -1,0 +1,172 @@
+"section","population","group","statistic","value"
+"km","All PLC","Pre-pandemic","median",15.53
+"km","All PLC","Pre-pandemic","median_low",11.43
+"km","All PLC","Pre-pandemic","median_high",20.63
+"km","All PLC","Pre-pandemic","survival_6",0.6729323308
+"km","All PLC","Pre-pandemic","survival_9",0.6052631579
+"km","All PLC","Pre-pandemic","rmst_9",6.81518797
+"km","All PLC","Pre-pandemic","rmst_9_se",0.1924305928
+"km","All PLC","Pandemic","median",9.57
+"km","All PLC","Pandemic","median_low",7
+"km","All PLC","Pandemic","median_high",20.3
+"km","All PLC","Pandemic","survival_6",0.6141304348
+"km","All PLC","Pandemic","survival_9",0.5108695652
+"km","All PLC","Pandemic","rmst_9",6.294782609
+"km","All PLC","Pandemic","rmst_9_se",0.2432843992
+"logrank","All PLC","Change","p",0.1472753019
+"cox","All PLC","M21","hr",1.204145725
+"cox","All PLC","M21","low",0.929152761
+"cox","All PLC","M21","high",1.560525877
+"cox","All PLC","M21","p",0.1601893902
+"ph","All PLC","M21","pandemic_chisq",0.09848316054
+"ph","All PLC","M21","pandemic_df",1
+"ph","All PLC","M21","pandemic_p",0.7536575499
+"ph","All PLC","M21","age10_chisq",0.0138463488
+"ph","All PLC","M21","age10_df",1
+"ph","All PLC","M21","age10_p",0.9063287344
+"ph","All PLC","M21","male_chisq",0.05378471387
+"ph","All PLC","M21","male_df",1
+"ph","All PLC","M21","male_p",0.8166037882
+"ph","All PLC","M21","GLOBAL_chisq",0.1590291557
+"ph","All PLC","M21","GLOBAL_df",3
+"ph","All PLC","M21","GLOBAL_p",0.9839154597
+"cox","All PLC","M22","hr",1.30474495
+"cox","All PLC","M22","low",0.9832016896
+"cox","All PLC","M22","high",1.73144473
+"cox","All PLC","M22","p",0.06538525539
+"ph","All PLC","M22","pandemic_chisq",0.4863074957
+"ph","All PLC","M22","pandemic_df",1
+"ph","All PLC","M22","pandemic_p",0.485579086
+"ph","All PLC","M22","age10_chisq",0.2214471061
+"ph","All PLC","M22","age10_df",1
+"ph","All PLC","M22","age10_p",0.6379395014
+"ph","All PLC","M22","male_chisq",0.0333614265
+"ph","All PLC","M22","male_df",1
+"ph","All PLC","M22","male_p",0.8550717821
+"ph","All PLC","M22","GLOBAL_chisq",0.729953983
+"ph","All PLC","M22","GLOBAL_df",3
+"ph","All PLC","M22","GLOBAL_p",0.8661368666
+"km","HCC","Pre-pandemic","median",19.1
+"km","HCC","Pre-pandemic","median_low",12.17
+"km","HCC","Pre-pandemic","median_high",24.4
+"km","HCC","Pre-pandemic","survival_6",0.7
+"km","HCC","Pre-pandemic","survival_9",0.6263157895
+"km","HCC","Pre-pandemic","rmst_9",6.974421053
+"km","HCC","Pre-pandemic","rmst_9_se",0.2222810035
+"km","HCC","Pandemic","median",17.47
+"km","HCC","Pandemic","median_low",9.23
+"km","HCC","Pandemic","median_high",NA
+"km","HCC","Pandemic","survival_6",0.7166666667
+"km","HCC","Pandemic","survival_9",0.6
+"km","HCC","Pandemic","rmst_9",7.015666667
+"km","HCC","Pandemic","rmst_9_se",0.2701385121
+"logrank","HCC","Change","p",0.9607050499
+"cox","HCC","M21","hr",0.9888153998
+"cox","HCC","M21","low",0.7050522458
+"cox","HCC","M21","high",1.386785023
+"cox","HCC","M21","p",0.9480336975
+"ph","HCC","M21","pandemic_chisq",0.08483250993
+"ph","HCC","M21","pandemic_df",1
+"ph","HCC","M21","pandemic_p",0.7708523166
+"ph","HCC","M21","age10_chisq",2.577132425
+"ph","HCC","M21","age10_df",1
+"ph","HCC","M21","age10_p",0.108417911
+"ph","HCC","M21","male_chisq",0.1688831117
+"ph","HCC","M21","male_df",1
+"ph","HCC","M21","male_p",0.6811063351
+"ph","HCC","M21","GLOBAL_chisq",2.769684245
+"ph","HCC","M21","GLOBAL_df",3
+"ph","HCC","M21","GLOBAL_p",0.4285147745
+"cox","HCC","M22","hr",1.060154617
+"cox","HCC","M22","low",0.7339842872
+"cox","HCC","M22","high",1.531269582
+"cox","HCC","M22","p",0.7555078715
+"ph","HCC","M22","pandemic_chisq",1.074125692
+"ph","HCC","M22","pandemic_df",1
+"ph","HCC","M22","pandemic_p",0.3000154058
+"ph","HCC","M22","age10_chisq",2.899575757
+"ph","HCC","M22","age10_df",1
+"ph","HCC","M22","age10_p",0.08860286894
+"ph","HCC","M22","male_chisq",0.05981264664
+"ph","HCC","M22","male_df",1
+"ph","HCC","M22","male_p",0.8067923055
+"ph","HCC","M22","GLOBAL_chisq",4.062323062
+"ph","HCC","M22","GLOBAL_df",3
+"ph","HCC","M22","GLOBAL_p",0.25481253
+"km","ICC","Pre-pandemic","median",11.43
+"km","ICC","Pre-pandemic","median_low",5.97
+"km","ICC","Pre-pandemic","median_high",18.07
+"km","ICC","Pre-pandemic","survival_6",0.6052631579
+"km","ICC","Pre-pandemic","survival_9",0.5526315789
+"km","ICC","Pre-pandemic","rmst_9",6.417105263
+"km","ICC","Pre-pandemic","rmst_9_se",0.3766793338
+"km","ICC","Pandemic","median",4.73
+"km","ICC","Pandemic","median_low",2.37
+"km","ICC","Pandemic","median_high",7.27
+"km","ICC","Pandemic","survival_6",0.421875
+"km","ICC","Pandemic","survival_9",0.34375
+"km","ICC","Pandemic","rmst_9",4.943125
+"km","ICC","Pandemic","rmst_9_se",0.4346223371
+"logrank","ICC","Change","p",0.02829852204
+"cox","ICC","M21","hr",1.570750433
+"cox","ICC","M21","low",1.03994544
+"cox","ICC","M21","high",2.372486892
+"cox","ICC","M21","p",0.03186333501
+"ph","ICC","M21","pandemic_chisq",0.1044353314
+"ph","ICC","M21","pandemic_df",1
+"ph","ICC","M21","pandemic_p",0.7465706208
+"ph","ICC","M21","age10_chisq",2.878361324
+"ph","ICC","M21","age10_df",1
+"ph","ICC","M21","age10_p",0.08977734108
+"ph","ICC","M21","male_chisq",0.3772463443
+"ph","ICC","M21","male_df",1
+"ph","ICC","M21","male_p",0.539080643
+"ph","ICC","M21","GLOBAL_chisq",3.398299294
+"ph","ICC","M21","GLOBAL_df",3
+"ph","ICC","M21","GLOBAL_p",0.3341938661
+"cox","ICC","M22","hr",1.693280676
+"cox","ICC","M22","low",1.073076911
+"cox","ICC","M22","high",2.671942165
+"cox","ICC","M22","p",0.02363428759
+"ph","ICC","M22","pandemic_chisq",0.1205583481
+"ph","ICC","M22","pandemic_df",1
+"ph","ICC","M22","pandemic_p",0.7284297033
+"ph","ICC","M22","age10_chisq",0.7448154273
+"ph","ICC","M22","age10_df",1
+"ph","ICC","M22","age10_p",0.388122678
+"ph","ICC","M22","male_chisq",0.01014127796
+"ph","ICC","M22","male_df",1
+"ph","ICC","M22","male_p",0.9197855056
+"ph","ICC","M22","GLOBAL_chisq",0.9972574121
+"ph","ICC","M22","GLOBAL_df",3
+"ph","ICC","M22","GLOBAL_p",0.8019155825
+"logistic","symptomatic","(Intercept)","coef",1.455260704
+"logistic","symptomatic","(Intercept)","se",0.7604241871
+"logistic","symptomatic","pandemic","coef",0.610145092
+"logistic","symptomatic","pandemic","se",0.2162702413
+"logistic","symptomatic","age10","coef",-0.04164809534
+"logistic","symptomatic","age10","se",0.1008212468
+"logistic","symptomatic","male","coef",-0.3784751113
+"logistic","symptomatic","male","se",0.2482169937
+"logistic","symptomatic","hcc","coef",-1.946880611
+"logistic","symptomatic","hcc","se",0.2390541825
+"logistic","symptomatic","model","n",450
+"logistic","symptomatic","model","events",201
+"logistic","death_9m_hcc","(Intercept)","coef",-3.161776801
+"logistic","death_9m_hcc","(Intercept)","se",1.209023279
+"logistic","death_9m_hcc","pandemic","coef",-0.2083151374
+"logistic","death_9m_hcc","pandemic","se",0.2951670496
+"logistic","death_9m_hcc","age10","coef",0.05812526108
+"logistic","death_9m_hcc","age10","se",0.1470192381
+"logistic","death_9m_hcc","male","coef",0.2538780943
+"logistic","death_9m_hcc","male","se",0.3678254147
+"logistic","death_9m_hcc","bclcC","coef",2.186877274
+"logistic","death_9m_hcc","bclcC","se",0.4434040464
+"logistic","death_9m_hcc","bclcD","coef",3.369216935
+"logistic","death_9m_hcc","bclcD","se",0.4988095827
+"logistic","death_9m_hcc","routeSurveillance","coef",-0.8151021384
+"logistic","death_9m_hcc","routeSurveillance","se",0.3736685501
+"logistic","death_9m_hcc","routeSymptomatic","coef",1.107201643
+"logistic","death_9m_hcc","routeSymptomatic","se",0.3394194104
+"logistic","death_9m_hcc","model","n",310
+"logistic","death_9m_hcc","model","events",119

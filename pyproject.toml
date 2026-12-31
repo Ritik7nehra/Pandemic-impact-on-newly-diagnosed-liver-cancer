@@ -1,6 +1,7 @@
 [tool.ruff]
 line-length = 180
 target-version = "py311"
+extend-exclude = ["dbt/target"]  # files dbt generates
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]

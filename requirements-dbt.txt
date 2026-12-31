@@ -1,0 +1,6 @@
+# Optional dbt + DuckDB layer. Install it in its own environment: it resolves older
+# versions of two indirect dependencies (protobuf, python-dateutil).
+-r requirements.txt
+dbt-core==1.12.8
+dbt-duckdb==1.12.0
+duckdb==2.0.1

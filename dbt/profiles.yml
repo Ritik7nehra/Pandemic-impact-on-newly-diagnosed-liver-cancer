@@ -1,0 +1,11 @@
+# A local DuckDB file. No server, no credentials, no extension downloads.
+plc:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('PLC_DBT_DATABASE', 'target/plc.duckdb') }}"
+      threads: 4
+      settings:
+        autoinstall_known_extensions: false
+        autoload_known_extensions: false

@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .venv/
+.venv-dbt/
 venv/
 
 # Row-level outputs and local data
@@ -14,3 +15,16 @@ build/
 .streamlit/secrets.toml
 
 .DS_Store
+
+# dbt output. dbt/target holds a record-level DuckDB file.
+dbt/target/
+dbt/logs/
+dbt/.user.yml
+bi/bigquery/target/
+bi/bigquery/logs/
+bi/bigquery/.user.yml
+*.duckdb
+*.duckdb.wal
+
+# Tableau autosave files
+*.twbr

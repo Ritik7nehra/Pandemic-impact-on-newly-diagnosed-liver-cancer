@@ -57,3 +57,10 @@ def test_runs_on_synthetic_data(tmp_path, monkeypatch):
     app = run_app()
     assert "Showing **300** of **300** records" in sidebar_text(app)
     assert any("not the study results" in i.value for i in app.info)
+
+
+def test_quality_improvement_tab_ignores_filters():
+    app = run_app(Cancer_Type_Simple=["ICC"])
+    assert "Quality improvement" in [tab.label for tab in app.tabs]
+    text = " ".join(m.value for m in app.markdown)
+    assert "11 months in a row below the centre line, Mar 2020 to Jan 2021." in text

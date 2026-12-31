@@ -26,9 +26,11 @@
 | REQ-20 R cross-check | `r/crosscheck.R`, `plc/crosscheck.py` | `test_r_and_python_agree`, `test_crosscheck_reports_a_changed_or_missing_value`, `test_a_new_r_run_must_match_the_committed_one`, `test_proportional_hazards_is_tested_for_every_cox_model`, `test_hazards_verdict_reports_a_violation` |
 | REQ-21 Logistic models | `plc/models.py` | `test_bootstrap_removes_optimism_from_predictors_that_mean_nothing`, `test_c_statistic_matches_counting_pairs`, `test_death_model_leaves_out_unknown_outcomes`, `test_models_match_the_stated_size_limits`, `test_risk_fifths_hide_small_counts`, `test_statistics_report_is_up_to_date` |
 | REQ-22 Design and simulated trial | `plc/power.py`, `docs/experiment_protocol.md` | `test_detectable_difference_has_the_target_power`, `test_detectable_hazard_ratio_matches_the_textbook_event_count`, `test_trial_sample_size_gives_the_target_power_and_false_positive_rate`, `test_simulated_trial_is_reproducible_and_checks_the_allocation`, `test_protocol_states_the_computed_sample_size_and_that_it_is_hypothetical` |
+| REQ-23 Quality improvement | `plc/spc.py`, `app.py`, `docs/quality_improvement.md`, M01 | `test_limits_match_hand_calculation`, `test_a_point_on_a_limit_is_not_outside_it`, `test_shift_needs_eight_and_skips_points_on_the_centre_line`, `test_trend_needs_six_and_counts_repeats_once`, `test_two_of_three_must_be_on_the_same_side`, `test_fifteen_points_close_to_the_centre_are_flagged`, `test_study_chart`, `test_document_results_are_up_to_date`, `test_a_month_with_a_small_count_is_not_charted`, `test_chart_marks_signals_by_shape`, `test_improvement_material_is_labelled`, `test_quality_improvement_tab_ignores_filters` |
 
 ## Gaps
 
+- The driver diagram and improvement cycle (REQ-23) are drafts that have not been used or reviewed by any clinical service.
 - The pytest comparison for REQ-20 uses the committed R results. Only the `r-crosscheck` CI job, or running `r/crosscheck.R` yourself, runs R.
 - The logistic models (REQ-21) are validated by bootstrap on the same data. They have not been tested on any other patients.
 - Excel formulas (REQ-19) were calculated in Excel by hand on 30 December 2026; no automated test calculates them. The Power Query script ran in Excel only on rows written into it; file import and refresh are untested.

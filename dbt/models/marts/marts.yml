@@ -1,0 +1,63 @@
+models:
+  - name: dim_cohort
+    description: The two 12-month windows.
+    columns:
+      - name: cohort_key
+        data_tests: [unique, not_null]
+  - name: dim_cancer_type
+    description: HCC, ICC, or Review when the source flag is missing.
+    columns:
+      - name: cancer_key
+        data_tests: [unique, not_null]
+  - name: dim_presentation
+    description: Route by which the cancer came to light.
+    columns:
+      - name: presentation_key
+        data_tests: [unique, not_null]
+  - name: dim_treatment
+    description: First-line treatment and its category.
+    columns:
+      - name: treatment_key
+        data_tests: [unique, not_null]
+  - name: fct_referral
+    description: One row per referral. Record-level.
+    columns:
+      - name: referral_key
+        data_tests: [unique, not_null]
+      - name: cohort_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_cohort')
+                field: cohort_key
+      - name: cancer_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_cancer_type')
+                field: cancer_key
+      - name: presentation_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_presentation')
+                field: presentation_key
+      - name: treatment_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_treatment')
+                field: treatment_key
+  - name: population_referral
+    description: fct_referral once per population (All PLC, HCC, ICC). Record-level.
+  - name: survival_curve
+    description: Kaplan-Meier estimate per population and cohort. Derived from individual follow-up times.
+  - name: mart_metrics
+    description: Cohort values by metric ID (see plc/metrics.py). Unsuppressed, for reconciliation only.
+    data_tests:
+      - unique_together:
+          arguments:
+            columns: [metric_id, population, cohort]

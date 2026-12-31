@@ -29,6 +29,8 @@ flowchart LR
     E --> G[Narrative]
     C --> H[Dashboard and static page]
     C --> I[SQLite mart]
+    A --> J[dbt models on DuckDB]
+    J -. compared by tests .- D
 ```
 
 | Path | Contents |
@@ -36,7 +38,8 @@ flowchart LR
 | `plc/` | Pipeline, checks, statistics, metrics, suppression, charts, narrative |
 | `app.py` | Streamlit dashboard |
 | `prepare_data.py`, `run_analysis.py`, `generate_static_dashboard.py` | Command-line builds |
-| `sql/` | Star schema and example queries |
+| `sql/` | Star schema, metric queries and analysis queries |
+| `dbt/` | Optional dbt models and data tests on DuckDB |
 | `reports/` | Generated data-quality report, published-value comparison, BI CSVs |
 | `reference/published_values.csv` | Figures transcribed from the study |
 | `tests/` | Automated tests |
@@ -75,6 +78,7 @@ Install `requirements-dev.txt` first for tests and lint.
 | Check committed reports are current | `python run_analysis.py --check` |
 | Rebuild the static HTML page (aggregates only) | `python generate_static_dashboard.py` |
 | Build the SQL mart and run the queries | `python -m plc.mart --run-queries` |
+| Build and test the dbt models ([needs its own environment](docs/data_model.md#dbt-models-on-duckdb)) | `cd dbt && dbt build` |
 | Make fabricated records | `python -m plc.synthetic` |
 | Write the narrative (no AI) | `python -m plc.narrative` |
 | Compare the data with the authors' spreadsheet (download it first) | `python -m plc.source path/to/published.xlsx` |
@@ -117,6 +121,7 @@ Install `requirements-dev.txt` first for tests and lint.
 - Schema, range, duplicate and consistency checks before analysis, and source-to-derived reconciliation after ([reports/data_quality.md](reports/data_quality.md)).
 - Statistics compared with textbook values and independent implementations.
 - SQL results compared with Python results.
+- dbt models compared with the Python package: every derived value, check count and covered metric.
 - Headline results compared with the published study.
 - Requirements linked to tests ([docs/traceability.md](docs/traceability.md), which also lists the gaps).
 
@@ -154,14 +159,15 @@ API use is billed. This model requires 30-day data retention, so it is not avail
 
 ## Privacy
 
-The dashboard, exports and static page show aggregates, hide counts of 1-4 and withhold selections under 20 records. Row-level viewing is off unless `PLC_ALLOW_ROW_LEVEL=1`. The source rows have no direct identifiers but most are unique on a few attributes, and they are in this public repository. See [docs/privacy.md](docs/privacy.md).
+The dashboard, exports and static page show aggregates, hide counts of 1-4 and withhold selections under 20 records. Row-level viewing is off unless `PLC_ALLOW_ROW_LEVEL=1`. The source rows have no direct identifiers but most are unique on a few attributes, and they are in this public repository. The optional dbt build writes a record-level database to `dbt/target/`, which Git ignores. See [docs/privacy.md](docs/privacy.md).
 
 ## What has and has not been run
 
 | Item | Status |
 |------|--------|
 | Tests, lint, data and report builds | Run locally on macOS with Python 3.11 |
-| CI workflow | Passed on GitHub on 30 December 2026 |
+| CI workflow | The main job passed on GitHub on 30 December 2026; the dbt job has **not run there yet** |
+| dbt build and comparison with Python | Run locally on macOS with Python 3.11, dbt-core 1.12.8, DuckDB 2.0.1 |
 | Dashboard | Run locally |
 | Public deployment | **Not done** |
 | Live Claude API call | **Not done** |

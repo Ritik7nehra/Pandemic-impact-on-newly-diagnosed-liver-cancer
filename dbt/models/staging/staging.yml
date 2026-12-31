@@ -1,0 +1,183 @@
+# Column tests mirror the checks in plc/quality.py; the number in each name is the check ID.
+models:
+  - name: raw_referrals
+    description: The source file as text, with a row number. Record-level.
+    config:
+      meta:
+        source_file: "{{ env_var('PLC_SOURCE_FILE', '../covid-liver.csv') }}"
+  - name: stg_codebook
+    description: Code-to-label list for the categorical columns.
+  - name: stg_referrals
+    description: Trimmed and typed source columns under their source names. Record-level.
+    columns:
+      - name: Cancer
+        data_tests:
+          - not_null:
+              name: dq05_cancer_present
+          - in_codebook:
+              name: dq03_cancer_in_codebook
+      - name: Year
+        data_tests:
+          - not_null:
+              name: dq05_year_present
+          - in_codebook:
+              name: dq03_year_in_codebook
+              arguments:
+                extra: ['Pre-pandemic']
+      - name: Month
+        data_tests:
+          - not_null:
+              name: dq05_month_present
+          - in_range:
+              name: dq06_month_in_range
+              arguments:
+                low: 1
+                high: 12
+              config:
+                severity: warn
+      - name: Bleed
+        data_tests:
+          - in_codebook:
+              name: dq03_bleed_in_codebook
+      - name: Mode_Presentation
+        data_tests:
+          - not_null:
+              name: dq05_mode_presentation_present
+          - in_codebook:
+              name: dq03_mode_presentation_in_codebook
+      - name: Age
+        data_tests:
+          - not_null:
+              name: dq05_age_present
+          - in_range:
+              name: dq06_age_in_range
+              arguments:
+                low: 18
+                high: 110
+              config:
+                severity: warn
+      - name: Gender
+        data_tests:
+          - not_null:
+              name: dq05_gender_present
+          - in_codebook:
+              name: dq03_gender_in_codebook
+      - name: Etiology
+        data_tests:
+          - in_codebook:
+              name: dq03_etiology_in_codebook
+      - name: Cirrhosis
+        data_tests:
+          - in_codebook:
+              name: dq03_cirrhosis_in_codebook
+      - name: Size
+        data_tests:
+          - in_range:
+              name: dq06_size_in_range
+              arguments:
+                low: 1
+                high: 400
+              config:
+                severity: warn
+      - name: HCC_TNM_Stage
+        data_tests:
+          - in_codebook:
+              name: dq03_hcc_tnm_stage_in_codebook
+      - name: HCC_BCLC_Stage
+        data_tests:
+          - in_codebook:
+              name: dq03_hcc_bclc_stage_in_codebook
+      - name: ICC_TNM_Stage
+        data_tests:
+          - in_codebook:
+              name: dq03_icc_tnm_stage_in_codebook
+      - name: Treatment_grps
+        data_tests:
+          - in_codebook:
+              name: dq03_treatment_grps_in_codebook
+      - name: Survival_fromMDM
+        data_tests:
+          - not_null:
+              name: dq05_survival_frommdm_present
+          - in_range:
+              name: dq06_survival_frommdm_in_range
+              arguments:
+                low: 0
+                high: 34
+              config:
+                severity: warn
+      - name: Alive_Dead
+        data_tests:
+          - not_null:
+              name: dq05_alive_dead_present
+          - in_codebook:
+              name: dq03_alive_dead_in_codebook
+      - name: Type_of_incidental_finding
+        data_tests:
+          - in_codebook:
+              name: dq03_type_of_incidental_finding_in_codebook
+      - name: Surveillance_programme
+        data_tests:
+          - in_codebook:
+              name: dq03_surveillance_programme_in_codebook
+      - name: Surveillance_effectiveness
+        data_tests:
+          - in_codebook:
+              name: dq03_surveillance_effectiveness_in_codebook
+      - name: Mode_of_surveillance_detection
+        data_tests:
+          - in_codebook:
+              name: dq03_mode_of_surveillance_detection_in_codebook
+      - name: Time_diagnosis_1st_Tx
+        data_tests:
+          - in_range:
+              name: dq06_time_diagnosis_1st_tx_in_range
+              arguments:
+                low: 0
+                high: 24
+              config:
+                severity: warn
+      - name: Date_incident_surveillance_scan
+        data_tests:
+          - in_codebook:
+              name: dq03_date_incident_surveillance_scan_in_codebook
+      - name: PS
+        data_tests:
+          - in_range:
+              name: dq06_ps_in_range
+              arguments:
+                low: 0
+                high: 4
+              config:
+                severity: warn
+      - name: Time_MDM_1st_treatment
+        data_tests:
+          - in_range:
+              name: dq06_time_mdm_1st_treatment_in_range
+              arguments:
+                low: 0
+                high: 24
+              config:
+                severity: warn
+      - name: Time_decisiontotreat_1st_treatment
+        data_tests:
+          - in_range:
+              name: dq06_time_decisiontotreat_1st_treatment_in_range
+              arguments:
+                low: 0
+                high: 24
+              config:
+                severity: warn
+      - name: Prev_known_cirrhosis
+        data_tests:
+          - in_codebook:
+              name: dq03_prev_known_cirrhosis_in_codebook
+      - name: Months_from_last_surveillance
+        data_tests:
+          - in_range:
+              name: dq06_months_from_last_surveillance_in_range
+              arguments:
+                low: 0
+                high: 240
+              config:
+                severity: warn

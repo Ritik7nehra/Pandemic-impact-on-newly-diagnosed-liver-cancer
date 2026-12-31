@@ -185,6 +185,34 @@ def test_request_through_the_real_sdk_against_a_local_server(safe, supplied):
     assert json.loads(body["messages"][0]["content"]) == {"facts": supplied}
 
 
+def test_a_rejected_request_reports_the_reason(safe):
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.rfile.read(int(self.headers["content-length"]))
+            error = {"type": "invalid_request_error", "message": "Your credit balance is too low."}
+            body = json.dumps({"type": "error", "error": error}).encode()
+            self.send_response(400)
+            self.send_header("content-type", "application/json")
+            self.send_header("content-length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        client = anthropic.Anthropic(api_key="local-test-only", base_url=f"http://127.0.0.1:{server.server_port}", max_retries=0)
+        result = narrative.draft(safe, client)
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    assert result.source == "template"
+    assert result.problems == ("the API returned status 400: Your credit balance is too low.",)
+
+
 def test_command_line_uses_synthetic_data_unless_told_otherwise(monkeypatch, capsys, supplied):
     with pytest.raises(SystemExit):
         narrative.main(["--llm", "--input", "covid-liver.csv"])

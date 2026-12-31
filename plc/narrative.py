@@ -287,7 +287,10 @@ def request_sentences(client, supplied: list[dict], model: str = MODEL) -> tuple
     except anthropic.RateLimitError as exc:
         raise DraftRejected("the API rate limit was reached") from exc
     except anthropic.APIStatusError as exc:
-        raise DraftRejected(f"the API returned status {exc.status_code}") from exc
+        # The body names what was wrong with the request, such as the account having no credit.
+        error = exc.body.get("error") if isinstance(exc.body, dict) else None
+        reason = error.get("message") if isinstance(error, dict) else None
+        raise DraftRejected(f"the API returned status {exc.status_code}" + (f": {reason}" if reason else "")) from exc
     except anthropic.APIConnectionError as exc:
         raise DraftRejected("the API could not be reached") from exc
     except (anthropic.AnthropicError, TypeError) as exc:  # TypeError: the SDK found no credentials

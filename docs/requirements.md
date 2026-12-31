@@ -77,6 +77,9 @@ Metrics M01 to M26 are defined once in [`plc/metrics.py`](../plc/metrics.py). Th
 | REQ-17 | Rebuild the data model in SQL with dbt, run the data checks there and show it agrees with Python |
 | REQ-18 | Show claims analysis and a quality measure on fabricated records, labelled as a simulation |
 | REQ-19 | Offer an Excel workbook that reconciles with Python and holds no patient rows |
+| REQ-20 | Check the survival and regression results independently in R, and test the proportional-hazards assumption |
+| REQ-21 | Model symptomatic presentation and 9-month death with internal validation, for description only |
+| REQ-22 | State what the group sizes could detect, and design a hypothetical reminder trial analysed on simulated data |
 
 [traceability.md](traceability.md) links each requirement to code and tests.
 

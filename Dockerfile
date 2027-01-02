@@ -5,7 +5,7 @@
 #   docker run --rm -p 8501:8501 \
 #     -v "$PWD/covid-liver.csv:/app/covid-liver.csv:ro" \
 #     -v "$PWD/covid_liver_clean.csv:/app/covid_liver_clean.csv:ro" liver-dashboard   # the study data, read-only
-FROM python:3.11-slim
+FROM python:3.15-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
 WORKDIR /app

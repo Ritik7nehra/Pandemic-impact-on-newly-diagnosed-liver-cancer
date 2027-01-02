@@ -1,2 +1,2 @@
 # Only needed for: python -m plc.narrative --llm
-anthropic==1.17.0
+anthropic==2.25.0

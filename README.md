@@ -328,10 +328,11 @@ It receives only suppressed aggregates, including for views that are not on scre
 | Power BI | [DAX measures](bi/powerbi/measures.dax), [notes](bi/powerbi/README.md) | Untested |
 | KPI definitions and dashboard-ready tables | [definitions](docs/requirements.md), [BI tables](reports/bi/fact_metric.csv) | Verified |
 | Reproducible tests and Git CI | [workflow](.github/workflows/ci.yml) | Verified |
-| Container for the dashboard: Docker | [Dockerfile](Dockerfile), [CI job](.github/workflows/ci.yml) | Untested |
+| Container for the dashboard: Docker | [Dockerfile](Dockerfile), [CI job](.github/workflows/ci.yml) | Verified |
 | Result charts and tables generated from the data, checked for drift | [generator](plc/showcase.py), [tests](tests/test_showcase.py) | Verified |
-| DevSecOps: code scanning, dependency audit, automated updates | [security workflow](.github/workflows/security.yml), [Dependabot](.github/dependabot.yml) | Untested |
-| Test coverage report in CI | [workflow](.github/workflows/ci.yml) | Untested |
+| DevSecOps: code scanning and dependency audit | [security workflow](.github/workflows/security.yml) | Verified |
+| Automated dependency updates: Dependabot | [configuration](.github/dependabot.yml) | Untested |
+| Test coverage report in CI | [workflow](.github/workflows/ci.yml) | Verified |
 
 </details>
 
@@ -432,7 +433,7 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-### With Docker (untested)
+### With Docker
 
 ```bash
 docker build -t liver-dashboard .
@@ -442,7 +443,7 @@ docker build -t liver-dashboard .
 docker run --rm -p 8501:8501 liver-dashboard
 ```
 
-Then open <http://localhost:8501>. The image holds code only, so this runs on made-up records and the page says so. The [Dockerfile](Dockerfile) shows how to mount the study files read-only instead.
+Then open <http://localhost:8501>. The image holds code only, so this runs on made-up records and the page says so. The [Dockerfile](Dockerfile) shows how to mount the study files read-only instead; that variant has not been run.
 
 <details>
 <summary><b>Demonstration without study data</b></summary>
@@ -547,8 +548,10 @@ The dashboard, exports and static page show aggregates, hide counts of 1-4 and w
 | Item | Status |
 |------|--------|
 | Tests, lint, data and report builds | Run locally on macOS with Python 3.11 |
-| CI workflow | The main, dbt and R jobs passed on [pull request 9](https://github.com/Ritik7nehra/Pandemic-impact-on-newly-diagnosed-liver-cancer/pull/9) |
-| Docker image, coverage report, security workflow | Written; their first run is on GitHub. The app was run locally from only the files the image gets, not in Docker |
+| CI workflow | The test, dbt, R and Docker jobs passed on [pull request 10](https://github.com/Ritik7nehra/Pandemic-impact-on-newly-diagnosed-liver-cancer/pull/10) |
+| Docker image | Built in CI, which checks that it holds no data file, renders the app on made-up records and gets an answer from the server. Not run on a local machine |
+| Code scanning and dependency audit | Passed in CI, with one advisory set aside: CVE-2026-137940 in Pillow has no fixed release and the function it affects is not used |
+| Test coverage | Reported on each CI run's summary page |
 | R cross-check | Passed locally and in GitHub Actions, in the `rocker/r-ver:4.6.2` container (R 4.6.2, survival 3.8.12) |
 | Logistic models | Internally validated only; **not tested on other patients** |
 | Reminder trial | **Hypothetical**: not run; its analysis uses simulated data |

@@ -335,7 +335,7 @@ It receives only suppressed aggregates, including for views that are not on scre
 | Container for the dashboard: Docker | [Dockerfile](Dockerfile), [CI job](.github/workflows/ci.yml) | Verified |
 | Result charts and tables generated from the data, checked for drift | [generator](plc/showcase.py), [tests](tests/test_showcase.py) | Verified |
 | DevSecOps: code scanning and dependency audit | [security workflow](.github/workflows/security.yml) | Verified |
-| Automated dependency updates: Dependabot | [configuration](.github/dependabot.yml) | Untested |
+| Automated dependency updates: Dependabot | [configuration](.github/dependabot.yml) | Verified |
 | Test coverage report in CI | [workflow](.github/workflows/ci.yml) | Verified |
 
 </details>
@@ -554,7 +554,7 @@ The dashboard, exports and static page show aggregates, hide counts of 1-4 and w
 | Tests, lint, data and report builds | Run locally on macOS with Python 3.11 |
 | CI workflow | The test, dbt, R and Docker jobs passed on [pull request 10](https://github.com/Ritik7nehra/Pandemic-impact-on-newly-diagnosed-liver-cancer/pull/10) |
 | Docker image | Built in CI, which checks that it holds no data file, renders the app on made-up records and gets an answer from the server. Not run on a local machine |
-| Code scanning and dependency audit | Passed in CI, with one advisory set aside: CVE-2026-137940 in Pillow has no fixed release and the function it affects is not used |
+| Code scanning and dependency audit | Passed in CI. The audit covers every requirements file, with one advisory set aside: CVE-2026-137940 in Pillow has no fixed release and the function it affects is not used |
 | Test coverage | Reported on each CI run's summary page |
 | R cross-check | Passed locally and in GitHub Actions, in the `rocker/r-ver:4.6.2` container (R 4.6.2, survival 3.8.12) |
 | Logistic models | Internally validated only; **not tested on other patients** |

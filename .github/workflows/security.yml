@@ -34,9 +34,17 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
-      - name: Check the runtime packages against published advisories
+      - name: Check every requirements file against published advisories
         run: |
           python -m pip install pip-audit==2.10.1
           # CVE-2026-137940: Pillow (installed by Streamlit) up to 13.0.0 can crash in ImageMath divide or modulo.
           # No fixed release existed on 2 January 2027 and nothing here calls ImageMath. Remove this once one is out.
-          pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
+          # One file at a time: they are installed separately, and dbt needs older versions of two indirect packages.
+          # Every file is checked, even after one has failed.
+          status=0
+          for file in requirements*.txt; do
+            echo "::group::$file"
+            pip-audit -r "$file" --ignore-vuln CVE-2026-137940 || status=1
+            echo "::endgroup::"
+          done
+          exit $status

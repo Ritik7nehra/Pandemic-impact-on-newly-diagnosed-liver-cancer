@@ -18,6 +18,7 @@ It takes a published dataset from question to cohort definition, data checks, an
 ## Results
 
 <picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/headline-phone.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/headline-dark.svg">
   <img alt="Headline figures before and during the pandemic" src="docs/assets/headline-light.svg" width="780">
 </picture>
@@ -43,6 +44,7 @@ Of 170 values taken from the [published study](https://doi.org/10.1136/bmjgast-2
 ### Referrals fell in every quarter
 
 <picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/referrals-phone.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/referrals-dark.svg">
   <img alt="New referrals per quarter, before and during the pandemic" src="docs/assets/referrals-light.svg" width="780">
 </picture>
@@ -50,6 +52,7 @@ Of 170 values taken from the [published study](https://doi.org/10.1136/bmjgast-2
 ### More patients arrived with symptoms
 
 <picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/presentation-phone.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/presentation-dark.svg">
   <img alt="How patients with HCC came to attention" src="docs/assets/presentation-light.svg" width="780">
 </picture>
@@ -57,6 +60,7 @@ Of 170 values taken from the [published study](https://doi.org/10.1136/bmjgast-2
 ### Survival
 
 <picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/survival-phone.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/survival-dark.svg">
   <img alt="Kaplan-Meier survival for HCC and ICC" src="docs/assets/survival-light.svg" width="780">
 </picture>

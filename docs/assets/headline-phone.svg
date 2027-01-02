@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="252" viewBox="0 0 360 252" role="img" aria-label="Four headline figures, before and during the pandemic" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<style>@media (prefers-color-scheme: light) {[fill="#101c2f"]{fill:#ffffff}[stroke="#101c2f"]{stroke:#ffffff}[fill="#f8fafc"]{fill:#0f172a}[stroke="#f8fafc"]{stroke:#0f172a}[fill="#a7b0c0"]{fill:#4b5768}[stroke="#a7b0c0"]{stroke:#4b5768}[fill="#263650"]{fill:#e2e8f0}[stroke="#263650"]{stroke:#e2e8f0}[fill="#338ced"]{fill:#1f6fd1}[stroke="#338ced"]{stroke:#1f6fd1}[fill="#e76624"]{fill:#c8500f}[stroke="#e76624"]{stroke:#c8500f}}</style>
+<rect x="0.5" y="0.5" width="359" height="251" rx="12" fill="#101c2f" stroke="#263650"/>
+<text x="20.0" y="34.0" font-size="12" fill="#a7b0c0" text-anchor="start">Liver cancer referrals</text>
+<text x="20.0" y="70.0" font-size="30" fill="#f8fafc" text-anchor="start" font-weight="700">184</text>
+<text x="20.0" y="94.0" font-size="12" fill="#a7b0c0" text-anchor="start">was 266</text>
+<text x="20.0" y="116.0" font-size="13" fill="#e76624" text-anchor="start" font-weight="700">-31%</text>
+<text x="190.0" y="34.0" font-size="12" fill="#a7b0c0" text-anchor="start">HCC with symptoms</text>
+<text x="190.0" y="70.0" font-size="30" fill="#f8fafc" text-anchor="start" font-weight="700">40%</text>
+<text x="190.0" y="94.0" font-size="12" fill="#a7b0c0" text-anchor="start">was 24%</text>
+<text x="190.0" y="116.0" font-size="13" fill="#e76624" text-anchor="start" font-weight="700">+15.8 points</text>
+<text x="20.0" y="152.0" font-size="12" fill="#a7b0c0" text-anchor="start">ICC at stage IV</text>
+<text x="20.0" y="188.0" font-size="30" fill="#f8fafc" text-anchor="start" font-weight="700">83%</text>
+<text x="20.0" y="212.0" font-size="12" fill="#a7b0c0" text-anchor="start">was 56%</text>
+<text x="20.0" y="234.0" font-size="13" fill="#e76624" text-anchor="start" font-weight="700">+26.8 points</text>
+<text x="190.0" y="152.0" font-size="12" fill="#a7b0c0" text-anchor="start">ICC alive at 9 months</text>
+<text x="190.0" y="188.0" font-size="30" fill="#f8fafc" text-anchor="start" font-weight="700">34%</text>
+<text x="190.0" y="212.0" font-size="12" fill="#a7b0c0" text-anchor="start">was 55%</text>
+<text x="190.0" y="234.0" font-size="13" fill="#e76624" text-anchor="start" font-weight="700">-20.9 points</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="536" viewBox="0 0 360 536" role="img" aria-label="Survival curves for HCC and ICC, before and during the pandemic" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<style>@media (prefers-color-scheme: light) {[fill="#101c2f"]{fill:#ffffff}[stroke="#101c2f"]{stroke:#ffffff}[fill="#f8fafc"]{fill:#0f172a}[stroke="#f8fafc"]{stroke:#0f172a}[fill="#a7b0c0"]{fill:#4b5768}[stroke="#a7b0c0"]{stroke:#4b5768}[fill="#263650"]{fill:#e2e8f0}[stroke="#263650"]{stroke:#e2e8f0}[fill="#338ced"]{fill:#1f6fd1}[stroke="#338ced"]{stroke:#1f6fd1}[fill="#e76624"]{fill:#c8500f}[stroke="#e76624"]{stroke:#c8500f}}</style>
+<rect x="0.5" y="0.5" width="359" height="535" rx="12" fill="#101c2f" stroke="#263650"/>
+<text x="16.0" y="28.0" font-size="16" fill="#f8fafc" text-anchor="start" font-weight="700">Survival after first MDT discussion</text>
+<text x="16.0" y="48.0" font-size="16" fill="#f8fafc" text-anchor="start" font-weight="700">(Kaplan-Meier)</text>
+<rect x="16" y="64" width="11" height="11" rx="3" fill="#338ced"/>
+<text x="34.0" y="74.0" font-size="13" fill="#a7b0c0" text-anchor="start">Before (Mar 2019 to Feb 2020)</text>
+<rect x="16" y="84" width="11" height="11" rx="3" fill="#e76624"/>
+<text x="34.0" y="94.0" font-size="13" fill="#a7b0c0" text-anchor="start">During (Mar 2020 to Feb 2021)</text>
+<text x="52.0" y="124.0" font-size="13" fill="#f8fafc" text-anchor="start" font-weight="700">HCC</text>
+<line x1="52" y1="274.0" x2="344" y2="274.0" stroke="#263650"/>
+<text x="44.0" y="278.0" font-size="12" fill="#a7b0c0" text-anchor="end">0%</text>
+<line x1="52" y1="204.0" x2="344" y2="204.0" stroke="#263650"/>
+<text x="44.0" y="208.0" font-size="12" fill="#a7b0c0" text-anchor="end">50%</text>
+<line x1="52" y1="134.0" x2="344" y2="134.0" stroke="#263650"/>
+<text x="44.0" y="138.0" font-size="12" fill="#a7b0c0" text-anchor="end">100%</text>
+<text x="52.0" y="292.0" font-size="12" fill="#a7b0c0" text-anchor="middle">0</text>
+<text x="131.6" y="292.0" font-size="12" fill="#a7b0c0" text-anchor="middle">9</text>
+<text x="211.3" y="292.0" font-size="12" fill="#a7b0c0" text-anchor="middle">18</text>
+<text x="290.9" y="292.0" font-size="12" fill="#a7b0c0" text-anchor="middle">27</text>
+<text x="198.0" y="310.0" font-size="12" fill="#a7b0c0" text-anchor="middle">months</text>
+<path d="M52.0 134.0H60.8V145.8H69.7V151.7H78.5V157.6H87.4V163.5H96.2V170.1H105.1V176.0H113.9V177.5H122.8V183.4H131.6V186.3H140.5V187.1H149.3V190.7H158.2V192.9H167.0V195.2H175.9V197.4H184.7V199.6H193.6V201.1H202.4V201.8H211.3V203.3H220.1V203.3H229.0V204.0H237.8V206.9H246.7V210.1H255.5V211.0H264.4V211.9H273.2V214.0H282.1V214.0H290.9V215.6H299.8V215.6H308.6V215.6H317.5V218.8" fill="none" stroke="#338ced" stroke-width="2"/>
+<path d="M52.0 134.0H60.8V141.0H69.7V152.7H78.5V159.7H87.4V160.8H96.2V166.7H105.1V173.7H113.9V180.7H122.8V186.5H131.6V190.0H140.5V191.2H149.3V192.7H158.2V194.2H167.0V194.2H175.9V194.2H184.7V194.2H193.6V197.8H202.4V201.6H211.3V207.2" fill="none" stroke="#e76624" stroke-width="2"/>
+<text x="52.0" y="340.0" font-size="13" fill="#f8fafc" text-anchor="start" font-weight="700">ICC</text>
+<line x1="52" y1="490.0" x2="344" y2="490.0" stroke="#263650"/>
+<text x="44.0" y="494.0" font-size="12" fill="#a7b0c0" text-anchor="end">0%</text>
+<line x1="52" y1="420.0" x2="344" y2="420.0" stroke="#263650"/>
+<text x="44.0" y="424.0" font-size="12" fill="#a7b0c0" text-anchor="end">50%</text>
+<line x1="52" y1="350.0" x2="344" y2="350.0" stroke="#263650"/>
+<text x="44.0" y="354.0" font-size="12" fill="#a7b0c0" text-anchor="end">100%</text>
+<text x="52.0" y="508.0" font-size="12" fill="#a7b0c0" text-anchor="middle">0</text>
+<text x="131.6" y="508.0" font-size="12" fill="#a7b0c0" text-anchor="middle">9</text>
+<text x="211.3" y="508.0" font-size="12" fill="#a7b0c0" text-anchor="middle">18</text>
+<text x="290.9" y="508.0" font-size="12" fill="#a7b0c0" text-anchor="middle">27</text>
+<text x="198.0" y="526.0" font-size="12" fill="#a7b0c0" text-anchor="middle">months</text>
+<path d="M52.0 350.0H60.8V370.3H69.7V375.8H78.5V379.5H87.4V386.8H96.2V392.4H105.1V405.3H113.9V410.8H122.8V410.8H131.6V412.6H140.5V416.3H149.3V418.2H158.2V420.0H167.0V421.8H175.9V425.5H184.7V427.4H193.6V429.2H202.4V434.7H211.3V434.7H220.1V438.4H229.0V442.1H237.8V445.8H246.7V447.6H255.5V449.6H264.4V449.6H273.2V449.6H282.1V449.6H290.9V449.6H299.8V449.6H308.6V449.6" fill="none" stroke="#338ced" stroke-width="2"/>
+<path d="M52.0 350.0H60.8V380.6H69.7V398.1H78.5V404.7H87.4V415.6H96.2V426.6H105.1V430.9H113.9V435.3H122.8V439.7H131.6V441.9H140.5V444.1H149.3V446.8H158.2V446.8H167.0V446.8H175.9V446.8H184.7V450.4" fill="none" stroke="#e76624" stroke-width="2"/>
+</svg>

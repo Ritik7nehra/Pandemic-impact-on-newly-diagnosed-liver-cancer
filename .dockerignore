@@ -1,0 +1,9 @@
+# Send only what the Dockerfile copies, so no data file can reach the image.
+*
+!requirements.txt
+!app.py
+!plc
+!.streamlit
+.streamlit/secrets.toml
+**/__pycache__
+**/*.csv

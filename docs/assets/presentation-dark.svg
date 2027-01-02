@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="296" viewBox="0 0 780 296" role="img" aria-label="How patients with HCC came to attention" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="779" height="295" rx="12" fill="#101c2f" stroke="#263650"/>
+<text x="24.0" y="32.0" font-size="16" fill="#f8fafc" text-anchor="start" font-weight="700">How patients with HCC came to attention</text>
+<rect x="24" y="48" width="11" height="11" rx="3" fill="#338ced"/>
+<text x="42.0" y="58.0" font-size="12" fill="#a7b0c0" text-anchor="start">Before (Mar 2019 to Feb 2020)</text>
+<rect x="254" y="48" width="11" height="11" rx="3" fill="#e76624"/>
+<text x="272.0" y="58.0" font-size="12" fill="#a7b0c0" text-anchor="start">During (Mar 2020 to Feb 2021)</text>
+<line x1="24" y1="262" x2="756" y2="262" stroke="#263650"/>
+<path d="M101.0 262v-124.0q0 -4.0 4.0 -4.0h35.0q4.0 0 4.0 4.0v124.0z" fill="#338ced"/>
+<text x="122.5" y="128.0" font-size="12" fill="#f8fafc" text-anchor="middle">34%</text>
+<path d="M148.0 262v-97.3q0 -4.0 4.0 -4.0h35.0q4.0 0 4.0 4.0v97.3z" fill="#e76624"/>
+<text x="169.5" y="154.7" font-size="12" fill="#f8fafc" text-anchor="middle">27%</text>
+<text x="146.0" y="282.0" font-size="12" fill="#a7b0c0" text-anchor="middle">Surveillance</text>
+<path d="M345.0 262v-156.0q0 -4.0 4.0 -4.0h35.0q4.0 0 4.0 4.0v156.0z" fill="#338ced"/>
+<text x="366.5" y="96.0" font-size="12" fill="#f8fafc" text-anchor="middle">42%</text>
+<path d="M392.0 262v-122.7q0 -4.0 4.0 -4.0h35.0q4.0 0 4.0 4.0v122.7z" fill="#e76624"/>
+<text x="413.5" y="129.3" font-size="12" fill="#f8fafc" text-anchor="middle">33%</text>
+<text x="390.0" y="282.0" font-size="12" fill="#a7b0c0" text-anchor="middle">Incidental</text>
+<path d="M589.0 262v-88.0q0 -4.0 4.0 -4.0h35.0q4.0 0 4.0 4.0v88.0z" fill="#338ced"/>
+<text x="610.5" y="164.0" font-size="12" fill="#f8fafc" text-anchor="middle">24%</text>
+<path d="M636.0 262v-148.0q0 -4.0 4.0 -4.0h35.0q4.0 0 4.0 4.0v148.0z" fill="#e76624"/>
+<text x="657.5" y="104.0" font-size="12" fill="#f8fafc" text-anchor="middle">40%</text>
+<text x="634.0" y="282.0" font-size="12" fill="#a7b0c0" text-anchor="middle">Symptomatic</text>
+</svg>

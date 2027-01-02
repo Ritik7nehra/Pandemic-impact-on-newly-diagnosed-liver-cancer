@@ -5,6 +5,12 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 3
+    # Dependabot reads .python-version, so it proposes only releases that install on that Python.
+    ignore:
+      # 7 of the 8 releases from September to December 2026 had no Apple Silicon build, and CI does
+      # not install this package, so a green run would not show it. Update requirements-tableau.txt by hand.
+      - dependency-name: tableauhyperapi
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -13,3 +19,7 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # The image's Python must match .python-version, the CI workflows and ruff's target. Change them together.
+    ignore:
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]

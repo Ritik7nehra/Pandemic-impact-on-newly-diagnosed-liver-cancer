@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="322" viewBox="0 0 360 322" role="img" aria-label="New referrals per quarter, all primary liver cancer" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<style>@media (prefers-color-scheme: light) {[fill="#101c2f"]{fill:#ffffff}[stroke="#101c2f"]{stroke:#ffffff}[fill="#f8fafc"]{fill:#0f172a}[stroke="#f8fafc"]{stroke:#0f172a}[fill="#a7b0c0"]{fill:#4b5768}[stroke="#a7b0c0"]{stroke:#4b5768}[fill="#263650"]{fill:#e2e8f0}[stroke="#263650"]{stroke:#e2e8f0}[fill="#338ced"]{fill:#1f6fd1}[stroke="#338ced"]{stroke:#1f6fd1}[fill="#e76624"]{fill:#c8500f}[stroke="#e76624"]{stroke:#c8500f}}</style>
+<rect x="0.5" y="0.5" width="359" height="321" rx="12" fill="#101c2f" stroke="#263650"/>
+<text x="16.0" y="28.0" font-size="16" fill="#f8fafc" text-anchor="start" font-weight="700">New referrals per quarter,</text>
+<text x="16.0" y="48.0" font-size="16" fill="#f8fafc" text-anchor="start" font-weight="700">all primary liver cancer</text>
+<rect x="16" y="64" width="11" height="11" rx="3" fill="#338ced"/>
+<text x="34.0" y="74.0" font-size="13" fill="#a7b0c0" text-anchor="start">Before (Mar 2019 to Feb 2020)</text>
+<rect x="16" y="84" width="11" height="11" rx="3" fill="#e76624"/>
+<text x="34.0" y="94.0" font-size="13" fill="#a7b0c0" text-anchor="start">During (Mar 2020 to Feb 2021)</text>
+<line x1="16" y1="288" x2="344" y2="288" stroke="#263650"/>
+<path d="M23.0 288v-125.3q0 -4.0 4.0 -4.0h24.0q4.0 0 4.0 4.0v125.3z" fill="#338ced"/>
+<text x="39.0" y="152.7" font-size="13" fill="#f8fafc" text-anchor="middle">59</text>
+<path d="M59.0 288v-77.1q0 -4.0 4.0 -4.0h24.0q4.0 0 4.0 4.0v77.1z" fill="#e76624"/>
+<text x="75.0" y="200.9" font-size="13" fill="#f8fafc" text-anchor="middle">37</text>
+<text x="57.0" y="308.0" font-size="13" fill="#a7b0c0" text-anchor="middle">Mar-May</text>
+<path d="M105.0 288v-151.6q0 -4.0 4.0 -4.0h24.0q4.0 0 4.0 4.0v151.6z" fill="#338ced"/>
+<text x="121.0" y="126.4" font-size="13" fill="#f8fafc" text-anchor="middle">71</text>
+<path d="M141.0 288v-92.4q0 -4.0 4.0 -4.0h24.0q4.0 0 4.0 4.0v92.4z" fill="#e76624"/>
+<text x="157.0" y="185.6" font-size="13" fill="#f8fafc" text-anchor="middle">44</text>
+<text x="139.0" y="308.0" font-size="13" fill="#a7b0c0" text-anchor="middle">Jun-Aug</text>
+<path d="M187.0 288v-156.0q0 -4.0 4.0 -4.0h24.0q4.0 0 4.0 4.0v156.0z" fill="#338ced"/>
+<text x="203.0" y="122.0" font-size="13" fill="#f8fafc" text-anchor="middle">73</text>
+<path d="M223.0 288v-110.0q0 -4.0 4.0 -4.0h24.0q4.0 0 4.0 4.0v110.0z" fill="#e76624"/>
+<text x="239.0" y="168.0" font-size="13" fill="#f8fafc" text-anchor="middle">52</text>
+<text x="221.0" y="308.0" font-size="13" fill="#a7b0c0" text-anchor="middle">Sep-Nov</text>
+<path d="M269.0 288v-134.1q0 -4.0 4.0 -4.0h24.0q4.0 0 4.0 4.0v134.1z" fill="#338ced"/>
+<text x="285.0" y="143.9" font-size="13" fill="#f8fafc" text-anchor="middle">63</text>
+<path d="M305.0 288v-107.8q0 -4.0 4.0 -4.0h24.0q4.0 0 4.0 4.0v107.8z" fill="#e76624"/>
+<text x="321.0" y="170.2" font-size="13" fill="#f8fafc" text-anchor="middle">51</text>
+<text x="303.0" y="308.0" font-size="13" fill="#a7b0c0" text-anchor="middle">Dec-Feb</text>
+</svg>

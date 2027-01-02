@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="336" viewBox="0 0 780 336" role="img" aria-label="Survival curves for HCC and ICC, before and during the pandemic" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="779" height="335" rx="12" fill="#101c2f" stroke="#263650"/>
+<text x="24.0" y="32.0" font-size="16" fill="#f8fafc" text-anchor="start" font-weight="700">Survival after first MDT discussion (Kaplan-Meier)</text>
+<rect x="24" y="48" width="11" height="11" rx="3" fill="#338ced"/>
+<text x="42.0" y="58.0" font-size="12" fill="#a7b0c0" text-anchor="start">Before (Mar 2019 to Feb 2020)</text>
+<rect x="254" y="48" width="11" height="11" rx="3" fill="#e76624"/>
+<text x="272.0" y="58.0" font-size="12" fill="#a7b0c0" text-anchor="start">During (Mar 2020 to Feb 2021)</text>
+<text x="62.0" y="88.0" font-size="13" fill="#f8fafc" text-anchor="start" font-weight="700">HCC</text>
+<line x1="62" y1="274.0" x2="382" y2="274.0" stroke="#263650"/>
+<text x="54.0" y="278.0" font-size="11" fill="#a7b0c0" text-anchor="end">0%</text>
+<line x1="62" y1="189.0" x2="382" y2="189.0" stroke="#263650"/>
+<text x="54.0" y="193.0" font-size="11" fill="#a7b0c0" text-anchor="end">50%</text>
+<line x1="62" y1="104.0" x2="382" y2="104.0" stroke="#263650"/>
+<text x="54.0" y="108.0" font-size="11" fill="#a7b0c0" text-anchor="end">100%</text>
+<text x="62.0" y="292.0" font-size="11" fill="#a7b0c0" text-anchor="middle">0</text>
+<text x="149.3" y="292.0" font-size="11" fill="#a7b0c0" text-anchor="middle">9</text>
+<text x="236.5" y="292.0" font-size="11" fill="#a7b0c0" text-anchor="middle">18</text>
+<text x="323.8" y="292.0" font-size="11" fill="#a7b0c0" text-anchor="middle">27</text>
+<text x="222.0" y="310.0" font-size="11" fill="#a7b0c0" text-anchor="middle">months</text>
+<path d="M62.0 104.0H71.7V118.3H81.4V125.5H91.1V132.6H100.8V139.8H110.5V147.8H120.2V155.0H129.9V156.8H139.6V163.9H149.3V167.5H159.0V168.4H168.7V172.9H178.4V175.6H188.1V178.3H197.8V180.9H207.5V183.6H217.2V185.4H226.8V186.3H236.5V188.1H246.2V188.1H255.9V189.0H265.6V192.6H275.3V196.4H285.0V197.5H294.7V198.6H304.4V201.2H314.1V201.2H323.8V203.0H333.5V203.0H343.2V203.0H352.9V207.0" fill="none" stroke="#338ced" stroke-width="2"/>
+<path d="M62.0 104.0H71.7V112.5H81.4V126.7H91.1V135.2H100.8V136.6H110.5V143.7H120.2V152.2H129.9V160.7H139.6V167.8H149.3V172.0H159.0V173.5H168.7V175.3H178.4V177.1H188.1V177.1H197.8V177.1H207.5V177.1H217.2V181.5H226.8V186.1H236.5V192.9" fill="none" stroke="#e76624" stroke-width="2"/>
+<text x="434.0" y="88.0" font-size="13" fill="#f8fafc" text-anchor="start" font-weight="700">ICC</text>
+<line x1="434" y1="274.0" x2="754" y2="274.0" stroke="#263650"/>
+<text x="426.0" y="278.0" font-size="11" fill="#a7b0c0" text-anchor="end">0%</text>
+<line x1="434" y1="189.0" x2="754" y2="189.0" stroke="#263650"/>
+<text x="426.0" y="193.0" font-size="11" fill="#a7b0c0" text-anchor="end">50%</text>
+<line x1="434" y1="104.0" x2="754" y2="104.0" stroke="#263650"/>
+<text x="426.0" y="108.0" font-size="11" fill="#a7b0c0" text-anchor="end">100%</text>
+<text x="434.0" y="292.0" font-size="11" fill="#a7b0c0" text-anchor="middle">0</text>
+<text x="521.3" y="292.0" font-size="11" fill="#a7b0c0" text-anchor="middle">9</text>
+<text x="608.5" y="292.0" font-size="11" fill="#a7b0c0" text-anchor="middle">18</text>
+<text x="695.8" y="292.0" font-size="11" fill="#a7b0c0" text-anchor="middle">27</text>
+<text x="594.0" y="310.0" font-size="11" fill="#a7b0c0" text-anchor="middle">months</text>
+<path d="M434.0 104.0H443.7V128.6H453.4V135.3H463.1V139.8H472.8V148.7H482.5V155.4H492.2V171.1H501.9V177.8H511.6V177.8H521.3V180.1H531.0V184.5H540.7V186.8H550.4V189.0H560.1V191.2H569.8V195.7H579.5V197.9H589.2V200.2H598.8V206.9H608.5V206.9H618.2V211.4H627.9V215.8H637.6V220.3H647.3V222.6H657.0V225.0H666.7V225.0H676.4V225.0H686.1V225.0H695.8V225.0H705.5V225.0H715.2V225.0" fill="none" stroke="#338ced" stroke-width="2"/>
+<path d="M434.0 104.0H443.7V141.2H453.4V162.4H463.1V170.4H472.8V183.7H482.5V197.0H492.2V202.3H501.9V207.6H511.6V212.9H521.3V215.6H531.0V218.2H540.7V221.5H550.4V221.5H560.1V221.5H569.8V221.5H579.5V225.9" fill="none" stroke="#e76624" stroke-width="2"/>
+</svg>
